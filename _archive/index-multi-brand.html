@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Brand Design System</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
+    <style>
+        /* Multi-Brand Design System Styles */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0066CC;
+            --success-green: #28A745;
+            --text-primary: #212529;
+            --text-secondary: #6C757D;
+            --bg-light: #F8F9FA;
+            --white: #FFFFFF;
+            --border-color: #DEE2E6;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --spacing-2xl: 48px;
+            --sidebar-width: 280px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-light);
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background-color: var(--white);
+            border-right: 1px solid var(--border-color);
+            overflow-y: auto;
+            padding: var(--spacing-xl) 0;
+            z-index: 100;
+        }
+
+        .logo {
+            padding: 0 var(--spacing-lg) var(--spacing-lg);
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .logo h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 4px;
+        }
+
+        .logo .subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .brand-switcher {
+            padding: var(--spacing-md) var(--spacing-lg);
+            background-color: var(--bg-light);
+            margin: 0 var(--spacing-lg) var(--spacing-lg);
+            border-radius: 6px;
+        }
+
+        .brand-switcher label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-dropdown {
+            width: 100%;
+            padding: 8px 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            background-color: var(--white);
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .brand-dropdown:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .nav-links > li {
+            margin-bottom: 4px;
+        }
+
+        .nav-links a {
+            display: block;
+            padding: 8px var(--spacing-lg);
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links > li > a {
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            background-color: var(--bg-light);
+            color: var(--primary-blue);
+        }
+
+        .sub-nav {
+            list-style: none;
+            margin-top: 4px;
+            padding-left: var(--spacing-md);
+        }
+
+        .sub-nav a {
+            font-size: 14px;
+            font-weight: 400;
+            padding: 6px var(--spacing-lg);
+        }
+
+        .content {
+            margin-left: var(--sidebar-width);
+            padding: var(--spacing-2xl);
+            max-width: 1400px;
+        }
+
+        .section {
+            background-color: var(--white);
+            padding: var(--spacing-2xl);
+            margin-bottom: var(--spacing-2xl);
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-top: var(--spacing-xl);
+            margin-bottom: var(--spacing-md);
+        }
+
+        h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .lead {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+
+        .card {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: var(--spacing-lg);
+        }
+
+        .card-subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .card ul {
+            margin-left: 20px;
+        }
+
+        .card li {
+            margin-bottom: 8px;
+        }
+
+        .info-box {
+            background-color: #E3F2FD;
+            border-left: 4px solid var(--primary-blue);
+            padding: var(--spacing-lg);
+            margin: var(--spacing-xl) 0;
+            border-radius: 4px;
+        }
+
+        .info-box h3, .info-box h4 {
+            margin-top: 0;
+            color: var(--primary-blue);
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+        }
+
+        .guidelines-box {
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-color);
+            padding: var(--spacing-lg);
+            margin: var(--spacing-xl) 0;
+            border-radius: 6px;
+        }
+
+        .guidelines-box.critical {
+            background-color: #FFF3CD;
+            border-color: #FFC107;
+        }
+
+        .guidelines-box h4 {
+            margin-top: 0;
+        }
+
+        .guidelines-box ul {
+            margin-left: 20px;
+        }
+
+        .guidelines-box li {
+            margin-bottom: 8px;
+        }
+
+        .example-box {
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-color);
+            padding: var(--spacing-lg);
+            margin: var(--spacing-xl) 0;
+            border-radius: 6px;
+        }
+
+        .example-box h4 {
+            margin-top: 0;
+        }
+
+        .example-box ul {
+            margin-left: 20px;
+        }
+
+        .example-box li {
+            margin-bottom: 8px;
+        }
+
+        .architecture-diagram {
+            display: flex;
+            gap: var(--spacing-md);
+            margin: var(--spacing-xl) 0;
+        }
+
+        .arch-tier {
+            flex: 1;
+            padding: var(--spacing-lg);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .arch-tier.universal {
+            background-color: #E8F5E9;
+            border: 2px solid #4CAF50;
+        }
+
+        .arch-tier.brand {
+            background-color: #E3F2FD;
+            border: 2px solid #2196F3;
+        }
+
+        .arch-tier.configurable {
+            background-color: #FFF9C4;
+            border: 2px solid #FFC107;
+        }
+
+        .arch-tier h4 {
+            margin: 0 0 8px 0;
+            font-size: 16px;
+        }
+
+        .arch-tier p {
+            font-size: 14px;
+            margin: 0;
+            color: var(--text-secondary);
+        }
+
+        .universal-section {
+            position: relative;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .universal-badge {
+            display: inline-block;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .universal-badge span {
+            background-color: #4CAF50;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-section {
+            border-left: 4px solid #2196F3;
+        }
+
+        .subsection {
+            margin-top: var(--spacing-xl);
+            padding-top: var(--spacing-xl);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .subsection:first-of-type {
+            border-top: none;
+            margin-top: 0;
+            padding-top: 0;
+        }
+
+        .spacing-scale-multi {
+            display: flex;
+            gap: var(--spacing-lg);
+            margin: var(--spacing-lg) 0;
+            flex-wrap: wrap;
+        }
+
+        .spacing-item-multi {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .spacing-visual-multi {
+            height: 40px;
+            background-color: var(--primary-blue);
+            border-radius: 4px;
+        }
+
+        .spacing-item-multi span {
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+        }
+
+        .do-dont {
+            padding: var(--spacing-md);
+            border-radius: 6px;
+        }
+
+        .do-dont h5 {
+            padding: 8px;
+            border-radius: 4px;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .do-dont h5.do {
+            background-color: #D4EDDA;
+            color: #155724;
+        }
+
+        .do-dont h5.dont {
+            background-color: #F8D7DA;
+            color: #721C24;
+        }
+
+        .do-dont ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .do-dont li {
+            padding: 4px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .rule-statement {
+            font-size: 18px;
+            font-weight: 600;
+            color: #856404;
+            margin: var(--spacing-md) 0;
+        }
+
+        .button-sizes-universal {
+            display: grid;
+            gap: var(--spacing-md);
+            margin: var(--spacing-lg) 0;
+        }
+
+        .size-spec {
+            padding: var(--spacing-md);
+            background-color: var(--bg-light);
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .brand-showcase {
+            margin: var(--spacing-xl) 0;
+            padding: var(--spacing-lg);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        .brand-showcase[data-brand="brand-a"] {
+            border-left-color: #0066CC;
+            border-left-width: 4px;
+        }
+
+        .brand-showcase[data-brand="brand-b"] {
+            border-left-color: #8B5CF6;
+            border-left-width: 4px;
+        }
+
+        .brand-showcase[data-brand="brand-c"] {
+            border-left-color: #EC4899;
+            border-left-width: 4px;
+        }
+
+        .brand-name {
+            margin-top: 0;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .color-grid-compact {
+            display: flex;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+
+        .color-card-compact {
+            flex: 1;
+            min-width: 120px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .color-swatch-compact {
+            height: 80px;
+        }
+
+        .color-name {
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 12px 4px;
+            margin: 0;
+        }
+
+        .color-code {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            padding: 0 12px 12px;
+            margin: 0;
+            color: var(--text-secondary);
+        }
+
+        .font-specimen-compact {
+            padding: var(--spacing-md);
+            background-color: var(--bg-light);
+            border-radius: 6px;
+        }
+
+        .font-name {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .font-sample {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .font-use {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-style: italic;
+            margin: 0;
+        }
+
+        .component-note {
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .button-group {
+            display: flex;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+            margin: var(--spacing-md) 0;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary-a {
+            background-color: #0066CC;
+            color: white;
+        }
+
+        .btn-primary-a:hover {
+            background-color: #004C99;
+        }
+
+        .btn-secondary-a {
+            background-color: transparent;
+            color: #0066CC;
+            border: 2px solid #0066CC;
+        }
+
+        .btn-secondary-a:hover {
+            background-color: #0066CC;
+            color: white;
+        }
+
+        .btn-tertiary-a {
+            background-color: transparent;
+            color: #0066CC;
+        }
+
+        .btn-tertiary-a:hover {
+            background-color: rgba(0, 102, 204, 0.1);
+        }
+
+        .btn-primary-b {
+            background-color: #8B5CF6;
+            color: white;
+        }
+
+        .btn-primary-b:hover {
+            background-color: #7C3AED;
+        }
+
+        .btn-secondary-b {
+            background-color: transparent;
+            color: #8B5CF6;
+            border: 2px solid #8B5CF6;
+        }
+
+        .btn-secondary-b:hover {
+            background-color: #8B5CF6;
+            color: white;
+        }
+
+        .btn-tertiary-b {
+            background-color: transparent;
+            color: #8B5CF6;
+        }
+
+        .btn-tertiary-b:hover {
+            background-color: rgba(139, 92, 246, 0.1);
+        }
+
+        .btn-primary-c {
+            background-color: #EC4899;
+            color: white;
+        }
+
+        .btn-primary-c:hover {
+            background-color: #DB2777;
+        }
+
+        .btn-secondary-c {
+            background-color: transparent;
+            color: #EC4899;
+            border: 2px solid #EC4899;
+        }
+
+        .btn-secondary-c:hover {
+            background-color: #EC4899;
+            color: white;
+        }
+
+        .btn-tertiary-c {
+            background-color: transparent;
+            color: #EC4899;
+        }
+
+        .btn-tertiary-c:hover {
+            background-color: rgba(236, 72, 153, 0.1);
+        }
+
+        .example {
+            background-color: var(--bg-light);
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .footer {
+            background-color: var(--white);
+            padding: var(--spacing-xl);
+            margin-top: var(--spacing-2xl);
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            
+            .content {
+                margin-left: 0;
+                padding: var(--spacing-lg);
+            }
+            
+            .section {
+                padding: var(--spacing-lg);
+            }
+            
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .architecture-diagram {
+                flex-direction: column;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        ::selection {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <h2>Design System</h2>
+            <p class="subtitle">Multi-Brand</p>
+        </div>
+        
+        <!-- Brand Switcher -->
+        <div class="brand-switcher">
+            <label for="brand-select">View Brand:</label>
+            <select id="brand-select" class="brand-dropdown">
+                <option value="all">All Brands</option>
+                <option value="brand-a">Brand A</option>
+                <option value="brand-b">Brand B</option>
+                <option value="brand-c">Brand C</option>
+            </select>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#architecture">System Architecture</a></li>
+            <li><a href="#universal">Universal Foundations</a>
+                <ul class="sub-nav">
+                    <li><a href="#spacing">Spacing</a></li>
+                    <li><a href="#typography-rules">Typography Rules</a></li>
+                    <li><a href="#buttons-universal">Button Standards</a></li>
+                    <li><a href="#accessibility">Accessibility</a></li>
+                </ul>
+            </li>
+            <li><a href="#brands">Brand Identity</a>
+                <ul class="sub-nav">
+                    <li><a href="#colors-brands">Colors</a></li>
+                    <li><a href="#typography-brands">Typography</a></li>
+                    <li><a href="#logos">Logos</a></li>
+                </ul>
+            </li>
+            <li><a href="#components">Components</a></li>
+            <li><a href="#guidelines">Guidelines</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <!-- Introduction -->
+        <section id="introduction" class="section">
+            <h1>Multi-Brand Design System</h1>
+            <p class="lead">A unified system managing consistency across multiple brands while preserving unique identities.</p>
+            
+            <div class="info-box">
+                <h3>How This System Works</h3>
+                <p>Our design system uses a <strong>three-tier architecture</strong>:</p>
+                <ul>
+                    <li><strong>Universal Foundations:</strong> Rules that apply to ALL brands (spacing, button caps, accessibility)</li>
+                    <li><strong>Brand Identity:</strong> Unique visual elements per brand (colors, fonts, logos)</li>
+                    <li><strong>Configurable Elements:</strong> Components that adapt to each brand's theme</li>
+                </ul>
+            </div>
+
+            <div class="architecture-diagram">
+                <div class="arch-tier universal">
+                    <h4>Universal</h4>
+                    <p>Spacing • Grid • Button Rules • Accessibility</p>
+                </div>
+                <div class="arch-tier brand">
+                    <h4>Brand Identity</h4>
+                    <p>Colors • Fonts • Logos • Voice</p>
+                </div>
+                <div class="arch-tier configurable">
+                    <h4>Configurable</h4>
+                    <p>Icons • Borders • Shadows • Animation</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Architecture -->
+        <section id="architecture" class="section">
+            <h2>System Architecture</h2>
+            
+            <div class="grid-2">
+                <div class="card">
+                    <h3>✅ What's Universal</h3>
+                    <p class="card-subtitle">These rules apply to ALL brands</p>
+                    <ul>
+                        <li>8-point spacing grid (4px, 8px, 16px...)</li>
+                        <li>Button text: <strong>Title Case</strong></li>
+                        <li>Heading text: Title Case</li>
+                        <li>Component structure and sizing</li>
+                        <li>Accessibility standards (WCAG AA)</li>
+                        <li>Responsive breakpoints</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>🎨 What's Brand-Specific</h3>
+                    <p class="card-subtitle">These elements are unique per brand</p>
+                    <ul>
+                        <li>Color palettes</li>
+                        <li>Font families</li>
+                        <li>Logos and brand marks</li>
+                        <li>Photography style</li>
+                        <li>Illustration style</li>
+                        <li>Brand voice and tone</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Universal Foundations -->
+        <section id="universal" class="section universal-section">
+            <div class="universal-badge">
+                <span>⚡ APPLIES TO ALL BRANDS</span>
+            </div>
+            <h2>Universal Foundations</h2>
+            <p>These rules are <strong>non-negotiable</strong> and apply across all brands. They ensure quality, accessibility, and efficiency.</p>
+
+            <div id="spacing" class="subsection">
+                <h3>Spacing System</h3>
+                <p>All brands use the same 8-point spacing grid:</p>
+                
+                <div class="spacing-scale-multi">
+                    <div class="spacing-item-multi">
+                        <div class="spacing-visual-multi" style="width: 4px;"></div>
+                        <span>4px</span>
+                    </div>
+                    <div class="spacing-item-multi">
+                        <div class="spacing-visual-multi" style="width: 8px;"></div>
+                        <span>8px</span>
+                    </div>
+                    <div class="spacing-item-multi">
+                        <div class="spacing-visual-multi" style="width: 16px;"></div>
+                        <span>16px</span>
+                    </div>
+                    <div class="spacing-item-multi">
+                        <div class="spacing-visual-multi" style="width: 24px;"></div>
+                        <span>24px</span>
+                    </div>
+                    <div class="spacing-item-multi">
+                        <div class="spacing-visual-multi" style="width: 32px;"></div>
+                        <span>32px</span>
+                    </div>
+                    <div class="spacing-item-multi">
+                        <div class="spacing-visual-multi" style="width: 48px;"></div>
+                        <span>48px</span>
+                    </div>
+                    <div class="spacing-item-multi">
+                        <div class="spacing-visual-multi" style="width: 64px;"></div>
+                        <span>64px</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="typography-rules" class="subsection">
+                <h3>Typography Capitalization Rules</h3>
+                
+                <div class="guidelines-box">
+                    <h4>Universal Rules for All Brands</h4>
+                    <div class="grid-2">
+                        <div>
+                            <h5>✓ Title Case For:</h5>
+                            <ul>
+                                <li>Page titles and main headings</li>
+                                <li>Navigation menu items</li>
+                                <li>Button text (all buttons)</li>
+                                <li>Call-to-action labels</li>
+                                <li>Section headings</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5>✗ Never Use:</h5>
+                            <ul>
+                                <li>ALL CAPS for body text</li>
+                                <li>lowercase for buttons</li>
+                                <li>Sentence case for buttons</li>
+                                <li>Mixed cases inconsistently</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <h4>Button Text Examples</h4>
+                    <div class="grid-2">
+                        <div>
+                            <p><strong>✓ Correct (Title Case):</strong></p>
+                            <ul>
+                                <li>Save Changes</li>
+                                <li>Learn More</li>
+                                <li>Get Started</li>
+                                <li>View Details</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <p><strong>✗ Incorrect:</strong></p>
+                            <ul>
+                                <li>save changes</li>
+                                <li>LEARN MORE</li>
+                                <li>get Started</li>
+                                <li>View details</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="buttons-universal" class="subsection">
+                <h3>Universal Button Standards</h3>
+                
+                <div class="guidelines-box">
+                    <h4>Rules That Apply to ALL Brands</h4>
+                    <ul>
+                        <li><strong>Text Style:</strong> Title Case (e.g., "Save Changes", not "Save changes")</li>
+                        <li><strong>Min Height:</strong> 44px (for touch accessibility)</li>
+                        <li><strong>Horizontal Padding:</strong> 24px minimum</li>
+                        <li><strong>Border Radius:</strong> 8px (can be 4px or 12px per brand)</li>
+                        <li><strong>Font Weight:</strong> 600 (semibold)</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <h4>Button States</h4>
+                    <p>All brands must implement these states:</p>
+                    <ul>
+                        <li>Default</li>
+                        <li>Hover (visual feedback required)</li>
+                        <li>Active/Pressed</li>
+                        <li>Disabled (reduced opacity + cursor change)</li>
+                        <li>Focus (visible outline for keyboard navigation)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="accessibility" class="subsection">
+                <h3>Accessibility Requirements</h3>
+                
+                <div class="guidelines-box">
+                    <h4>WCAG AA Compliance (All Brands)</h4>
+                    <ul>
+                        <li><strong>Color Contrast:</strong> Minimum 4.5:1 for normal text, 3:1 for large text</li>
+                        <li><strong>Touch Targets:</strong> Minimum 44×44 pixels</li>
+                        <li><strong>Keyboard Navigation:</strong> All interactive elements must be keyboard accessible</li>
+                        <li><strong>Focus Indicators:</strong> Visible focus states required</li>
+                        <li><strong>Alt Text:</strong> Required for all meaningful images</li>
+                        <li><strong>Semantic HTML:</strong> Use proper heading hierarchy (h1, h2, h3...)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brand Identity -->
+        <section id="brands" class="section">
+            <h2>Brand Identity</h2>
+            <p>Each brand has unique visual characteristics while following universal foundations.</p>
+
+            <div id="colors-brands" class="subsection">
+                <h3>Brand Colors</h3>
+                
+                <div class="brand-showcase" data-brand="brand-a">
+                    <h4 class="brand-name">Brand A</h4>
+                    <div class="color-grid-compact">
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #3B82F6;"></div>
+                            <p class="color-name">Primary Blue</p>
+                            <p class="color-code">#3B82F6</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #10B981;"></div>
+                            <p class="color-name">Secondary Green</p>
+                            <p class="color-code">#10B981</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #1E293B;"></div>
+                            <p class="color-name">Text</p>
+                            <p class="color-code">#1E293B</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="brand-showcase" data-brand="brand-b">
+                    <h4 class="brand-name">Brand B</h4>
+                    <div class="color-grid-compact">
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #8B5CF6;"></div>
+                            <p class="color-name">Primary Purple</p>
+                            <p class="color-code">#8B5CF6</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #F59E0B;"></div>
+                            <p class="color-name">Secondary Orange</p>
+                            <p class="color-code">#F59E0B</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #1F2937;"></div>
+                            <p class="color-name">Text</p>
+                            <p class="color-code">#1F2937</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="brand-showcase" data-brand="brand-c">
+                    <h4 class="brand-name">Brand C</h4>
+                    <div class="color-grid-compact">
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #EC4899;"></div>
+                            <p class="color-name">Primary Pink</p>
+                            <p class="color-code">#EC4899</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #06B6D4;"></div>
+                            <p class="color-name">Secondary Cyan</p>
+                            <p class="color-code">#06B6D4</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #111827;"></div>
+                            <p class="color-name">Text</p>
+                            <p class="color-code">#111827</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="typography-brands" class="subsection">
+                <h3>Brand Typography</h3>
+                
+                <div class="brand-showcase" data-brand="brand-a">
+                    <h4 class="brand-name">Brand A</h4>
+                    <div class="font-specimen-compact">
+                        <p class="font-name">Inter</p>
+                        <p class="font-sample" style="font-family: 'Inter', sans-serif;">The quick brown fox jumps over the lazy dog</p>
+                        <p class="font-use">Modern, tech-focused, clean</p>
+                    </div>
+                </div>
+
+                <div class="brand-showcase" data-brand="brand-b">
+                    <h4 class="brand-name">Brand B</h4>
+                    <div class="font-specimen-compact">
+                        <p class="font-name">Poppins</p>
+                        <p class="font-sample" style="font-family: 'Poppins', sans-serif;">The quick brown fox jumps over the lazy dog</p>
+                        <p class="font-use">Friendly, approachable, playful</p>
+                    </div>
+                </div>
+
+                <div class="brand-showcase" data-brand="brand-c">
+                    <h4 class="brand-name">Brand C</h4>
+                    <div class="font-specimen-compact">
+                        <p class="font-name">Montserrat</p>
+                        <p class="font-sample" style="font-family: 'Montserrat', sans-serif;">The quick brown fox jumps over the lazy dog</p>
+                        <p class="font-use">Bold, confident, sophisticated</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="logos" class="subsection">
+                <h3>Logo Usage</h3>
+                <p>Each brand has unique logos and brand marks. Download brand-specific assets from the Resources section.</p>
+            </div>
+        </section>
+
+        <!-- Components -->
+        <section id="components" class="section">
+            <h2>Components</h2>
+            <p>Components use universal structure but adapt colors and fonts to each brand.</p>
+
+            <h3>Button Examples Across Brands</h3>
+            <p class="component-note">Note: All buttons use Title Case (universal rule) but colors change per brand.</p>
+
+            <div class="brand-showcase" data-brand="brand-a">
+                <h4 class="brand-name">Brand A Buttons</h4>
+                <div class="button-group">
+                    <button class="btn btn-primary-a">Save Changes</button>
+                    <button class="btn btn-secondary-a">Cancel</button>
+                    <button class="btn btn-tertiary-a">Learn More</button>
+                </div>
+            </div>
+
+            <div class="brand-showcase" data-brand="brand-b">
+                <h4 class="brand-name">Brand B Buttons</h4>
+                <div class="button-group">
+                    <button class="btn btn-primary-b">Save Changes</button>
+                    <button class="btn btn-secondary-b">Cancel</button>
+                    <button class="btn btn-tertiary-b">Learn More</button>
+                </div>
+            </div>
+
+            <div class="brand-showcase" data-brand="brand-c">
+                <h4 class="brand-name">Brand C Buttons</h4>
+                <div class="button-group">
+                    <button class="btn btn-primary-c">Save Changes</button>
+                    <button class="btn btn-secondary-c">Cancel</button>
+                    <button class="btn btn-tertiary-c">Learn More</button>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h4>Component Philosophy</h4>
+                <p>We build components once with universal structure, then theme them per brand using color and typography variables. This means:</p>
+                <ul>
+                    <li>✅ Update button padding once, affects all brands</li>
+                    <li>✅ Fix an accessibility issue once, all brands benefit</li>
+                    <li>✅ Designers can switch brands with one click in Figma</li>
+                    <li>✅ 70% less maintenance overhead</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Guidelines -->
+        <section id="guidelines" class="section">
+            <h2>Guidelines</h2>
+            
+            <div class="guidelines-box">
+                <h3>Review Checklist for All Brands</h3>
+                <p>Before any design goes live, verify:</p>
+                
+                <h4>Universal Requirements (All Brands)</h4>
+                <ul>
+                    <li>☐ Button text uses Title Case</li>
+                    <li>☐ Heading text uses Title Case</li>
+                    <li>☐ Spacing values from universal scale (4px, 8px, 16px...)</li>
+                    <li>☐ Component structure matches design system</li>
+                    <li>☐ Color contrast meets WCAG AA (4.5:1 minimum)</li>
+                    <li>☐ Touch targets at least 44×44 pixels</li>
+                </ul>
+
+                <h4>Brand-Specific Requirements</h4>
+                <ul>
+                    <li>☐ Using approved brand colors only</li>
+                    <li>☐ Using correct brand font</li>
+                    <li>☐ Logo usage follows brand guidelines</li>
+                    <li>☐ Photography/illustration style matches brand</li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <h3>When to Use Universal vs. Brand-Specific Rules</h3>
+                <p><strong>If in doubt, make it universal.</strong> Only keep things brand-specific if they truly affect brand identity. Remember: the more we standardize, the more efficient we become.</p>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Multi-Brand Design System v1.0 | Last updated: October 2025</p>
+        </footer>
+    </main>
+
+    <script>
+        // Brand switcher functionality
+        const brandSelect = document.getElementById('brand-select');
+        const brandShowcases = document.querySelectorAll('.brand-showcase');
+
+        brandSelect.addEventListener('change', function() {
+            const selectedBrand = this.value;
+            
+            brandShowcases.forEach(showcase => {
+                if (selectedBrand === 'all') {
+                    showcase.style.display = 'block';
+                } else if (showcase.dataset.brand === selectedBrand) {
+                    showcase.style.display = 'block';
+                } else {
+                    showcase.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

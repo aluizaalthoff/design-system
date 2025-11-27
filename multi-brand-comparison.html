@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Brand Comparison Matrix</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: 40px;
+            background-color: #F8F9FA;
+            color: #212529;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 48px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #0066CC;
+            margin-bottom: 16px;
+            font-size: 32px;
+        }
+
+        .intro {
+            color: #6C757D;
+            margin-bottom: 48px;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .legend {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 32px;
+            padding: 16px;
+            background-color: #F8F9FA;
+            border-radius: 6px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        .legend-core {
+            background-color: #D4EDDA;
+            border: 2px solid #28A745;
+        }
+
+        .legend-brand {
+            background-color: #CCE5FF;
+            border: 2px solid #0066CC;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 48px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 16px;
+            text-align: left;
+            border: 1px solid #DEE2E6;
+        }
+
+        .comparison-table thead th {
+            background-color: #212529;
+            color: white;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+
+        .comparison-table tbody tr:nth-child(even) {
+            background-color: #F8F9FA;
+        }
+
+        .comparison-table tbody tr:hover {
+            background-color: #E9ECEF;
+        }
+
+        .element-col {
+            font-weight: 600;
+            width: 200px;
+        }
+
+        .core-cell {
+            background-color: #D4EDDA;
+            font-weight: 500;
+        }
+
+        .brand-cell {
+            background-color: #CCE5FF;
+        }
+
+        .empty-cell {
+            color: #ADB5BD;
+            text-align: center;
+        }
+
+        .brand-header {
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .brand-a {
+            color: #0066CC;
+        }
+
+        .brand-b {
+            color: #28A745;
+        }
+
+        .brand-c {
+            color: #FFC107;
+        }
+
+        .color-swatch {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            margin-right: 8px;
+            vertical-align: middle;
+            border: 1px solid #DEE2E6;
+        }
+
+        .note {
+            background-color: #FFF3CD;
+            border-left: 4px solid #FFC107;
+            padding: 16px;
+            margin: 24px 0;
+            border-radius: 4px;
+        }
+
+        .note strong {
+            color: #856404;
+        }
+
+        h2 {
+            color: #212529;
+            margin-top: 48px;
+            margin-bottom: 24px;
+            font-size: 24px;
+        }
+
+        .visual-comparison {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .brand-card {
+            border: 2px solid #DEE2E6;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .brand-card-header {
+            padding: 16px;
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .brand-card-body {
+            padding: 24px;
+        }
+
+        .brand-card-body h4 {
+            margin-bottom: 12px;
+            color: #212529;
+        }
+
+        .component-example {
+            margin: 16px 0;
+        }
+
+        .btn-example {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        .spec-list {
+            list-style: none;
+            margin-top: 8px;
+        }
+
+        .spec-list li {
+            padding: 4px 0;
+            font-size: 14px;
+            color: #6C757D;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Multi-Brand Design System: Comparison Matrix</h1>
+        <p class="intro">
+            This matrix shows which design elements are shared across all brands (Core System) 
+            and which are specific to each brand. Use this as a reference when building designs 
+            to ensure you're applying the correct standards.
+        </p>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-box legend-core"></div>
+                <span><strong>Green</strong> = Core System (applies to ALL brands)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-box legend-brand"></div>
+                <span><strong>Blue</strong> = Brand-specific (varies per brand)</span>
+            </div>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th class="element-col">Design Element</th>
+                    <th class="brand-header brand-a">Brand A<br>(Tech)</th>
+                    <th class="brand-header brand-b">Brand B<br>(Finance)</th>
+                    <th class="brand-header brand-c">Brand C<br>(Lifestyle)</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="element-col">Button Text Casing</td>
+                    <td class="core-cell" colspan="3">
+                        âœ“ Sentence case for ALL buttons<br>
+                        <em>Example: "Save changes"</em>
+                    </td>
+                    <td>Universal usability standard</td>
+                </tr>
+                <tr>
+                    <td class="element-col">Heading Text Casing</td>
+                    <td class="core-cell" colspan="3">
+                        âœ“ Title Case for ALL headings<br>
+                        <em>Example: "Getting Started"</em>
+                    </td>
+                    <td>Consistent hierarchy</td>
+                </tr>
+                <tr>
+                    <td class="element-col">Spacing Scale</td>
+                    <td class="core-cell" colspan="3">
+                        âœ“ 4px / 8px / 16px / 24px / 32px / 48px / 64px
+                    </td>
+                    <td>Ensures visual consistency</td>
+                </tr>
+                <tr>
+                    <td class="element-col">Grid System</td>
+                    <td class="core-cell" colspan="3">
+                        âœ“ 12-column grid<br>
+                        âœ“ Breakpoints: 768px, 1024px, 1440px
+                    </td>
+                    <td>Responsive framework</td>
+                </tr>
+                <tr>
+                    <td class="element-col">Accessibility</td>
+                    <td class="core-cell" colspan="3">
+                        âœ“ WCAG AA minimum contrast (4.5:1)<br>
+                        âœ“ 44px minimum touch targets
+                    </td>
+                    <td>Legal requirement</td>
+                </tr>
+                <tr>
+                    <td class="element-col">Primary Brand Color</td>
+                    <td class="brand-cell">
+                        <span class="color-swatch" style="background-color: #0066CC;"></span>
+                        #0066CC (Blue)
+                    </td>
+                    <td class="brand-cell">
+                        <span class="color-swatch" style="background-color: #28A745;"></span>
+                        #28A745 (Green)
+                    </td>
+                    <td class="brand-cell">
+                        <span class="color-swatch" style="background-color: #FF6B6B;"></span>
+                        #FF6B6B (Coral)
+                    </td>
+                    <td>Unique brand identity</td>
+                </tr>
+                <tr>
+                    <td class="element-col">Secondary Color</td>
+                    <td class="brand-cell">
+                        <span class="color-swatch" style="background-color: #004C99;"></span>
+                        #004C99
+                    </td>
+                    <td class="brand-cell">
+                        <span class="color-swatch" style="background-color: #1E7B34;"></span>
+                        #1E7B34
+                    </td>
+                    <td class="brand-cell">
+                        <span class="color-swatch" style="background-color: #E74C3C;"></span>
+                        #E74C3C
+                    </td>
+                    <td>Supports primary</td>
+                </tr>
+                <tr>
+                    <td class="element-col">Heading Font</td>
+                    <td class="brand-cell">Inter Bold</td>
+                    <td class="brand-cell">Merriweather Bold</td>
+                    <td class="brand-cell">Playfair Display</td>
+                    <td>Brand personality</td>
+                </tr>
+                <tr>
+                    <td class="element-col">Body Font</td>
+                    <td class="brand-cell">Inter Regular</td>
+                    <td class="brand-cell">Lato Regular</td>
+                    <td class="brand-cell">Source Sans Pro</td>
+                    <td>Readability optimized</td>
+                </tr>
+                <tr>
+                    <td class="element-col">Type Scale</td>
+                    <td class="core-cell" colspan="3">
+                        âœ“ H1: 32px, H2: 24px, H3: 20px<br>
+                        âœ“ Body: 16px, Small: 14px
+                    </td>
+                    <td>Structure is shared, fonts differ</td>
+                </tr>
+                <tr>
+                    <td class="element-col">Button Border Radius</td>
+                    <td class="brand-cell">6px (moderate)</td>
+                    <td class="brand-cell">4px (sharp)</td>
+                    <td class="brand-cell">12px (rounded)</td>
+                    <td>Visual style preference</td>
+                </tr>
+                <tr>
+                    <td class="element-col">Card Border Radius</td>
+                    <td class="brand-cell">8px</td>
+                    <td class="brand-cell">4px</td>
+                    <td class="brand-cell">16px</td>
+                    <td>Matches button style</td>
+                </tr>
+                <tr>
+                    <td class="element-col">Button Padding</td>
+                    <td class="core-cell" colspan="3">
+                        âœ“ Default: 12px top/bottom, 24px left/right<br>
+                        âœ“ Large: 16px / 32px, Small: 8px / 16px
+                    </td>
+                    <td>Consistent touch targets</td>
+                </tr>
+                <tr>
+                    <td class="element-col">Icon Style</td>
+                    <td class="brand-cell">Outline (2px stroke)</td>
+                    <td class="brand-cell">Outline (2px stroke)</td>
+                    <td class="brand-cell">Filled</td>
+                    <td>Brand A & B share, C differs</td>
+                </tr>
+                <tr>
+                    <td class="element-col">Logo</td>
+                    <td class="brand-cell">Tech wordmark</td>
+                    <td class="brand-cell">Shield symbol + text</td>
+                    <td class="brand-cell">Script logotype</td>
+                    <td>Unique per brand</td>
+                </tr>
+                <tr>
+                    <td class="element-col">Photography Style</td>
+                    <td class="brand-cell">Clean, bright, tech-focused</td>
+                    <td class="brand-cell">Professional, trust-building</td>
+                    <td class="brand-cell">Warm, lifestyle-oriented</td>
+                    <td>Supports brand positioning</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="note">
+            <strong>Important:</strong> When starting a new design, ALWAYS begin with the Core System standards. 
+            Then apply your brand-specific theme. Never deviate from Core rules without approval from the 
+            design system team.
+        </div>
+
+        <h2>Visual Comparison: Button Components</h2>
+        <p style="margin-bottom: 24px; color: #6C757D;">
+            Same structure and capitalization (Core), different colors and styling (Brand-specific)
+        </p>
+
+        <div class="visual-comparison">
+            <div class="brand-card">
+                <div class="brand-card-header" style="background-color: #0066CC;">
+                    Brand A - Tech
+                </div>
+                <div class="brand-card-body">
+                    <h4>Primary Button</h4>
+                    <div class="component-example">
+                        <button class="btn-example" style="background-color: #0066CC; border-radius: 6px;">
+                            Save changes
+                        </button>
+                    </div>
+                    <ul class="spec-list">
+                        <li>âœ“ Sentence case (Core rule)</li>
+                        <li>âœ“ 12px/24px padding (Core rule)</li>
+                        <li>â€¢ Color: #0066CC (Brand)</li>
+                        <li>â€¢ Radius: 6px (Brand)</li>
+                        <li>â€¢ Font: Inter (Brand)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="brand-card">
+                <div class="brand-card-header" style="background-color: #28A745;">
+                    Brand B - Finance
+                </div>
+                <div class="brand-card-body">
+                    <h4>Primary Button</h4>
+                    <div class="component-example">
+                        <button class="btn-example" style="background-color: #28A745; border-radius: 4px;">
+                            Save changes
+                        </button>
+                    </div>
+                    <ul class="spec-list">
+                        <li>âœ“ Sentence case (Core rule)</li>
+                        <li>âœ“ 12px/24px padding (Core rule)</li>
+                        <li>â€¢ Color: #28A745 (Brand)</li>
+                        <li>â€¢ Radius: 4px (Brand)</li>
+                        <li>â€¢ Font: Lato (Brand)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="brand-card">
+                <div class="brand-card-header" style="background-color: #FF6B6B;">
+                    Brand C - Lifestyle
+                </div>
+                <div class="brand-card-body">
+                    <h4>Primary Button</h4>
+                    <div class="component-example">
+                        <button class="btn-example" style="background-color: #FF6B6B; border-radius: 12px;">
+                            Save changes
+                        </button>
+                    </div>
+                    <ul class="spec-list">
+                        <li>âœ“ Sentence case (Core rule)</li>
+                        <li>âœ“ 12px/24px padding (Core rule)</li>
+                        <li>â€¢ Color: #FF6B6B (Brand)</li>
+                        <li>â€¢ Radius: 12px (Brand)</li>
+                        <li>â€¢ Font: Source Sans (Brand)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="note" style="margin-top: 48px;">
+            <strong>Key Takeaway:</strong> Notice how all three brands follow the Core rules (Sentence case, padding) 
+            but express their unique identity through colors, fonts, and border radius. This is the power of a 
+            well-structured multi-brand design system.
+        </div>
+
+        <h2>How to Use This Matrix</h2>
+        <ol style="line-height: 2; margin-left: 24px; margin-top: 16px;">
+            <li><strong>Starting a new design?</strong> Check the Core column first. These rules apply to your brand.</li>
+            <li><strong>Need to know if something is flexible?</strong> Look at the brand-specific columns. If it's blue, you can customize.</li>
+            <li><strong>Proposing a change?</strong> Core changes need approval from all brands. Brand changes only need your brand lead's approval.</li>
+            <li><strong>Unsure?</strong> When in doubt, assume it's Core. Ask before deviating.</li>
+        </ol>
+
+        <div style="margin-top: 64px; padding-top: 32px; border-top: 2px solid #DEE2E6; text-align: center; color: #6C757D;">
+            <p>Multi-Brand Design System Comparison Matrix v1.0 | Last updated: October 2025</p>
+        </div>
+    </div>
+</body>
+</html>

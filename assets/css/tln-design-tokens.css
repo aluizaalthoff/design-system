@@ -1,0 +1,452 @@
+/* TLN Design Tokens specific styles */
+/* This file extends styles-multi-brand.css with TLN-specific component styles */
+
+/* Section styles are inherited from styles-multi-brand.css */
+
+/* Section titles use the base h2 styles from styles-multi-brand.css */
+/* Using .lead class for subtitles instead of .section-subtitle */
+
+.subsection-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--tln-border-subtle);
+}
+
+/* Color Scale Display */
+.color-scale {
+    margin-bottom: 40px;
+}
+
+.scale-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.scale-name {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.scale-main-badge {
+    background: #4CAF50;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.color-swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 8px;
+}
+
+.color-swatch {
+    text-align: center;
+}
+
+.color-box {
+    height: 80px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    border: 1px solid rgba(0,0,0,0.1);
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.color-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.color-box.is-main::after {
+    content: '⭐';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 20px;
+}
+
+.color-weight {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tln-text-primary);
+    margin-bottom: 4px;
+}
+
+.color-hex {
+    font-size: 12px;
+    font-family: 'Courier New', monospace;
+    color: var(--tln-text-tertiary);
+}
+
+/* Button Examples */
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.button-example {
+    text-align: center;
+}
+
+.button-label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--tln-text-secondary);
+}
+
+.btn {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Roboto', sans-serif;
+    width: 100%;
+}
+
+.btn-primary {
+    background-color: var(--tln-button-primary-bg);
+    color: var(--tln-button-primary-text);
+}
+
+.btn-primary:hover {
+    background-color: var(--tln-button-primary-bg-hover);
+}
+
+.btn-primary:active {
+    background-color: var(--tln-button-primary-bg-pressed);
+}
+
+.btn-secondary {
+    background-color: var(--tln-button-secondary-bg);
+    color: var(--tln-button-secondary-text);
+    border: 2px solid var(--tln-button-secondary-border);
+}
+
+.btn-secondary:hover {
+    background-color: var(--tln-button-secondary-bg-hover);
+}
+
+.btn-secondary:active {
+    background-color: var(--tln-button-secondary-bg-pressed);
+}
+
+.btn-tertiary {
+    background-color: var(--tln-button-tertiary-bg);
+    color: var(--tln-button-tertiary-text);
+}
+
+.btn-tertiary:hover {
+    background-color: var(--tln-button-tertiary-bg-hover);
+}
+
+.btn-tertiary:active {
+    background-color: var(--tln-button-tertiary-bg-pressed);
+}
+
+/* Alias Token Cards */
+.alias-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.alias-card {
+    background: var(--tln-bg-primary);
+    border: 1px solid var(--tln-border-default);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.alias-card-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--tln-text-primary);
+}
+
+.alias-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--tln-border-subtle);
+}
+
+.alias-item:last-child {
+    border-bottom: none;
+}
+
+.alias-name {
+    font-size: 13px;
+    font-family: 'Courier New', monospace;
+    color: var(--tln-text-secondary);
+}
+
+.alias-preview {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+/* Feedback Examples */
+.alert {
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    border-left: 4px solid;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.alert-icon {
+    font-size: 24px;
+}
+
+.alert-success {
+    background-color: var(--tln-feedback-success-bg);
+    color: var(--tln-feedback-success);
+    border-color: var(--tln-feedback-success);
+}
+
+.alert-warning {
+    background-color: var(--tln-feedback-warning-bg);
+    color: var(--tln-feedback-warning);
+    border-color: var(--tln-feedback-warning);
+}
+
+.alert-error {
+    background-color: var(--tln-feedback-error-bg);
+    color: var(--tln-feedback-error);
+    border-color: var(--tln-feedback-error);
+}
+
+.alert-info {
+    background-color: var(--tln-feedback-info-bg);
+    color: var(--tln-feedback-info);
+    border-color: var(--tln-feedback-info);
+}
+
+/* Interactive Examples */
+.link-example {
+    font-size: 16px;
+}
+
+.link-example a {
+    color: var(--tln-interactive-default);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.link-example a:hover {
+    color: var(--tln-interactive-hover);
+    text-decoration: underline;
+}
+
+.link-example a:visited {
+    color: var(--tln-interactive-visited);
+}
+
+/* Typography Examples */
+.type-example {
+    margin: 24px 0;
+}
+
+.type-example h1 {
+    font-size: 48px;
+    color: var(--tln-text-primary);
+    margin-bottom: 8px;
+}
+
+.type-example h2 {
+    font-size: 36px;
+    color: var(--tln-text-primary);
+    margin-bottom: 8px;
+}
+
+.type-example h3 {
+    font-size: 28px;
+    color: var(--tln-text-primary);
+    margin-bottom: 8px;
+}
+
+.type-example p {
+    font-size: 16px;
+    color: var(--tln-text-secondary);
+    margin-bottom: 8px;
+}
+
+.type-example .text-tertiary {
+    color: var(--tln-text-tertiary);
+}
+
+.type-example .text-disabled {
+    color: var(--tln-text-disabled);
+}
+
+/* Card Examples */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.card {
+    background-color: var(--tln-surface-card);
+    border: 1px solid var(--tln-border-default);
+    border-radius: 8px;
+    padding: 24px;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.card:hover {
+    background-color: var(--tln-surface-card-hover);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.card-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--tln-text-primary);
+}
+
+.card-text {
+    font-size: 14px;
+    color: var(--tln-text-secondary);
+}
+
+/* State Badge */
+.state-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-left: 8px;
+}
+
+.state-hover {
+    background: #FFF3CD;
+    color: #856404;
+}
+
+.state-pressed {
+    background: #F8D7DA;
+    color: #721C24;
+}
+
+/* Copy Button */
+.copy-btn {
+    background: none;
+    border: none;
+    color: var(--tln-interactive-default);
+    cursor: pointer;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.copy-btn:hover {
+    background: var(--tln-bg-secondary);
+}
+
+.copied {
+    color: var(--tln-feedback-success) !important;
+}
+
+/* Button State Grid */
+.button-state-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+    margin-top: 32px;
+}
+
+.button-state-card {
+    background: var(--tln-bg-primary);
+    border: 2px solid var(--tln-border-default);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.button-state-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--tln-text-primary);
+    font-family: 'Montserrat', sans-serif;
+}
+
+.button-states-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.state-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.state-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--tln-text-tertiary);
+    letter-spacing: 0.5px;
+}
+
+.state-button-demo {
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    font-family: 'Roboto', sans-serif;
+    transition: none;
+    text-align: center;
+}
+
+.state-color-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: white;
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: 'Courier New', monospace;
+}
+
+.state-color-swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+

@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design System Documentation</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <h2>Design System</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#foundations">Foundations</a>
+                <ul class="sub-nav">
+                    <li><a href="#colors">Colors</a></li>
+                    <li><a href="#typography">Typography</a></li>
+                    <li><a href="#spacing">Spacing</a></li>
+                    <li><a href="#iconography">Iconography</a></li>
+                </ul>
+            </li>
+            <li><a href="#components">Components</a>
+                <ul class="sub-nav">
+                    <li><a href="#buttons">Buttons</a></li>
+                    <li><a href="#forms">Forms</a></li>
+                    <li><a href="#cards">Cards</a></li>
+                    <li><a href="#navigation">Navigation</a></li>
+                </ul>
+            </li>
+            <li><a href="#guidelines">Guidelines</a>
+                <ul class="sub-nav">
+                    <li><a href="#web">Web</a></li>
+                    <li><a href="#social">Social Media</a></li>
+                    <li><a href="#print">Print</a></li>
+                </ul>
+            </li>
+            <li><a href="#resources">Resources</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <!-- Introduction -->
+        <section id="introduction" class="section">
+            <h1>Design System Documentation</h1>
+            <p class="lead">A comprehensive guide to maintaining consistency across all brand touchpoints.</p>
+            
+            <div class="info-box">
+                <h3>Purpose</h3>
+                <p>This design system ensures visual and functional consistency across web, social media, and print materials. By following these guidelines, we maintain a cohesive brand identity while improving efficiency in design and development.</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h4>For Designers</h4>
+                    <p>Use this system to create consistent designs that align with our brand standards.</p>
+                </div>
+                <div class="card">
+                    <h4>For Developers</h4>
+                    <p>Implement these components and styles to ensure technical consistency.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Colors -->
+        <section id="colors" class="section">
+            <h2>Colors</h2>
+            <p>Our color palette is designed for accessibility and brand consistency.</p>
+
+            <h3>Primary Colors</h3>
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-swatch" style="background-color: #0066CC;"></div>
+                    <div class="color-info">
+                        <h4>Primary Blue</h4>
+                        <p class="color-code">#0066CC</p>
+                        <p class="color-rgb">RGB: 0, 102, 204</p>
+                        <p class="usage">Use for: Primary actions, links, key highlights</p>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background-color: #004C99;"></div>
+                    <div class="color-info">
+                        <h4>Primary Blue Dark</h4>
+                        <p class="color-code">#004C99</p>
+                        <p class="color-rgb">RGB: 0, 76, 153</p>
+                        <p class="usage">Use for: Hover states, emphasis</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Secondary Colors</h3>
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-swatch" style="background-color: #28A745;"></div>
+                    <div class="color-info">
+                        <h4>Success Green</h4>
+                        <p class="color-code">#28A745</p>
+                        <p class="color-rgb">RGB: 40, 167, 69</p>
+                        <p class="usage">Use for: Success messages, confirmation states</p>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background-color: #DC3545;"></div>
+                    <div class="color-info">
+                        <h4>Error Red</h4>
+                        <p class="color-code">#DC3545</p>
+                        <p class="color-rgb">RGB: 220, 53, 69</p>
+                        <p class="usage">Use for: Error messages, destructive actions</p>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background-color: #FFC107;"></div>
+                    <div class="color-info">
+                        <h4>Warning Yellow</h4>
+                        <p class="color-code">#FFC107</p>
+                        <p class="color-rgb">RGB: 255, 193, 7</p>
+                        <p class="usage">Use for: Warning messages, caution states</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Neutral Colors</h3>
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-swatch" style="background-color: #212529;"></div>
+                    <div class="color-info">
+                        <h4>Text Primary</h4>
+                        <p class="color-code">#212529</p>
+                        <p class="color-rgb">RGB: 33, 37, 41</p>
+                        <p class="usage">Use for: Primary text, headlines</p>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background-color: #6C757D;"></div>
+                    <div class="color-info">
+                        <h4>Text Secondary</h4>
+                        <p class="color-code">#6C757D</p>
+                        <p class="color-rgb">RGB: 108, 117, 125</p>
+                        <p class="usage">Use for: Secondary text, captions</p>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background-color: #F8F9FA; border: 1px solid #DEE2E6;"></div>
+                    <div class="color-info">
+                        <h4>Background Light</h4>
+                        <p class="color-code">#F8F9FA</p>
+                        <p class="color-rgb">RGB: 248, 249, 250</p>
+                        <p class="usage">Use for: Backgrounds, subtle highlights</p>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background-color: #FFFFFF; border: 1px solid #DEE2E6;"></div>
+                    <div class="color-info">
+                        <h4>White</h4>
+                        <p class="color-code">#FFFFFF</p>
+                        <p class="color-rgb">RGB: 255, 255, 255</p>
+                        <p class="usage">Use for: Backgrounds, cards, containers</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="guidelines-box">
+                <h4>Accessibility Guidelines</h4>
+                <ul>
+                    <li><strong>Contrast Ratio:</strong> Maintain a minimum 4.5:1 contrast ratio for normal text and 3:1 for large text</li>
+                    <li><strong>Color Independence:</strong> Never use color alone to convey information. Always pair with text, icons, or patterns</li>
+                    <li><strong>Test Your Designs:</strong> Use tools like WebAIM Contrast Checker to verify accessibility</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Typography -->
+        <section id="typography" class="section">
+            <h2>Typography</h2>
+            <p>Consistent typography creates visual hierarchy and improves readability.</p>
+
+            <div class="type-specimen">
+                <h3>Font Family</h3>
+                <div class="font-showcase">
+                    <div class="font-sample" style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+                        <h1>Inter</h1>
+                        <p class="alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+                        <p class="alphabet">abcdefghijklmnopqrstuvwxyz</p>
+                        <p class="alphabet">0123456789</p>
+                    </div>
+                </div>
+                <p class="type-note"><strong>Primary Font:</strong> Inter (or system font stack for web)</p>
+                <p class="type-note"><strong>Fallback:</strong> -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif</p>
+            </div>
+
+            <h3>Type Scale</h3>
+            <div class="type-scale">
+                <div class="type-example">
+                    <h1 class="display-1">Display 1</h1>
+                    <p class="type-specs">48px / 3rem | Bold | Line Height: 1.2</p>
+                    <p class="usage">Use for: Hero headlines, landing pages</p>
+                </div>
+                <div class="type-example">
+                    <h1>Heading 1</h1>
+                    <p class="type-specs">32px / 2rem | Bold | Line Height: 1.3</p>
+                    <p class="usage">Use for: Page titles, main sections</p>
+                </div>
+                <div class="type-example">
+                    <h2>Heading 2</h2>
+                    <p class="type-specs">24px / 1.5rem | Bold | Line Height: 1.4</p>
+                    <p class="usage">Use for: Sub-sections, card titles</p>
+                </div>
+                <div class="type-example">
+                    <h3>Heading 3</h3>
+                    <p class="type-specs">20px / 1.25rem | Semibold | Line Height: 1.5</p>
+                    <p class="usage">Use for: Component headers, list titles</p>
+                </div>
+                <div class="type-example">
+                    <p class="body-large">Body Large</p>
+                    <p class="type-specs">18px / 1.125rem | Regular | Line Height: 1.6</p>
+                    <p class="usage">Use for: Intro paragraphs, important content</p>
+                </div>
+                <div class="type-example">
+                    <p>Body Regular</p>
+                    <p class="type-specs">16px / 1rem | Regular | Line Height: 1.6</p>
+                    <p class="usage">Use for: Standard body text, descriptions</p>
+                </div>
+                <div class="type-example">
+                    <p class="body-small">Body Small</p>
+                    <p class="type-specs">14px / 0.875rem | Regular | Line Height: 1.5</p>
+                    <p class="usage">Use for: Captions, metadata, labels</p>
+                </div>
+            </div>
+
+            <div class="guidelines-box">
+                <h4>Capitalization Rules</h4>
+                <div class="grid-2">
+                    <div>
+                        <h5>âœ“ Use Title Case For:</h5>
+                        <ul>
+                            <li>Page titles and main headings</li>
+                            <li>Navigation menu items</li>
+                            <li>Card titles</li>
+                            <li>Section headers</li>
+                        </ul>
+                        <p class="example">Example: "Getting Started With Our Platform"</p>
+                    </div>
+                    <div>
+                        <h5>âœ“ Use Sentence case for:</h5>
+                        <ul>
+                            <li>Button labels (see Button section)</li>
+                            <li>Form labels and placeholders</li>
+                            <li>Body text and descriptions</li>
+                            <li>Tooltips and help text</li>
+                        </ul>
+                        <p class="example">Example: "Save changes"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Spacing -->
+        <section id="spacing" class="section">
+            <h2>Spacing</h2>
+            <p>Consistent spacing creates rhythm and improves visual hierarchy.</p>
+
+            <h3>Spacing Scale</h3>
+            <div class="spacing-scale">
+                <div class="spacing-item">
+                    <div class="spacing-visual" style="width: 4px;"></div>
+                    <div class="spacing-info">
+                        <h4>4px / 0.25rem</h4>
+                        <p>Use for: Tight spacing between related elements</p>
+                    </div>
+                </div>
+                <div class="spacing-item">
+                    <div class="spacing-visual" style="width: 8px;"></div>
+                    <div class="spacing-info">
+                        <h4>8px / 0.5rem</h4>
+                        <p>Use for: Small gaps, compact layouts</p>
+                    </div>
+                </div>
+                <div class="spacing-item">
+                    <div class="spacing-visual" style="width: 16px;"></div>
+                    <div class="spacing-info">
+                        <h4>16px / 1rem</h4>
+                        <p>Use for: Standard component padding</p>
+                    </div>
+                </div>
+                <div class="spacing-item">
+                    <div class="spacing-visual" style="width: 24px;"></div>
+                    <div class="spacing-info">
+                        <h4>24px / 1.5rem</h4>
+                        <p>Use for: Medium gaps between sections</p>
+                    </div>
+                </div>
+                <div class="spacing-item">
+                    <div class="spacing-visual" style="width: 32px;"></div>
+                    <div class="spacing-info">
+                        <h4>32px / 2rem</h4>
+                        <p>Use for: Large section spacing</p>
+                    </div>
+                </div>
+                <div class="spacing-item">
+                    <div class="spacing-visual" style="width: 48px;"></div>
+                    <div class="spacing-info">
+                        <h4>48px / 3rem</h4>
+                        <p>Use for: Major section breaks</p>
+                    </div>
+                </div>
+                <div class="spacing-item">
+                    <div class="spacing-visual" style="width: 64px;"></div>
+                    <div class="spacing-info">
+                        <h4>64px / 4rem</h4>
+                        <p>Use for: Page sections, hero spacing</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="guidelines-box">
+                <h4>Spacing Principles</h4>
+                <ul>
+                    <li><strong>Consistency:</strong> Always use values from the spacing scale</li>
+                    <li><strong>Proximity:</strong> Related elements should be closer together</li>
+                    <li><strong>Breathing Room:</strong> Give important elements more space</li>
+                    <li><strong>Vertical Rhythm:</strong> Maintain consistent spacing between sections</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Iconography -->
+        <section id="iconography" class="section">
+            <h2>Iconography</h2>
+            <p>Icons should be simple, recognizable, and consistent in style.</p>
+
+            <div class="guidelines-box">
+                <h4>Icon Guidelines</h4>
+                <ul>
+                    <li><strong>Style:</strong> Use outline style icons with 2px stroke weight</li>
+                    <li><strong>Size:</strong> 16px, 20px, 24px, or 32px (always use even numbers)</li>
+                    <li><strong>Grid:</strong> Design icons on a 24Ã—24 pixel grid</li>
+                    <li><strong>Color:</strong> Match text color or use primary blue for interactive icons</li>
+                    <li><strong>Spacing:</strong> Maintain 8px minimum spacing around icons</li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <h3>Recommended Icon Libraries</h3>
+                <ul>
+                    <li><strong>Heroicons:</strong> Free, MIT licensed, matches our outlined style</li>
+                    <li><strong>Feather Icons:</strong> Simple, consistent, open source</li>
+                    <li><strong>Lucide:</strong> Modern fork of Feather with more icons</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Buttons -->
+        <section id="buttons" class="section">
+            <h2>Buttons</h2>
+            <p>Buttons are the primary way users take action. Consistency in button styling and labeling is critical.</p>
+
+            <h3>Button Variants</h3>
+            
+            <div class="component-showcase">
+                <h4>Primary Buttons</h4>
+                <p class="component-description">Use for the main action on a page. There should typically be only one primary button visible at a time.</p>
+                <div class="button-group">
+                    <button class="btn btn-primary">Save changes</button>
+                    <button class="btn btn-primary" disabled>Save changes</button>
+                </div>
+                <div class="code-block">
+                    <pre>
+/* Styles */
+padding: 12px 24px;
+background: #0066CC;
+color: #FFFFFF;
+border-radius: 6px;
+font-size: 16px;
+font-weight: 600;
+
+/* Text: Sentence case */
+</pre>
+                </div>
+            </div>
+
+            <div class="component-showcase">
+                <h4>Secondary Buttons</h4>
+                <p class="component-description">Use for secondary actions or when multiple actions are present.</p>
+                <div class="button-group">
+                    <button class="btn btn-secondary">Cancel</button>
+                    <button class="btn btn-secondary" disabled>Cancel</button>
+                </div>
+                <div class="code-block">
+                    <pre>
+/* Styles */
+padding: 12px 24px;
+background: transparent;
+color: #0066CC;
+border: 2px solid #0066CC;
+border-radius: 6px;
+font-size: 16px;
+font-weight: 600;
+</pre>
+                </div>
+            </div>
+
+            <div class="component-showcase">
+                <h4>Tertiary Buttons</h4>
+                <p class="component-description">Use for less important actions or in tight spaces.</p>
+                <div class="button-group">
+                    <button class="btn btn-tertiary">Learn more</button>
+                    <button class="btn btn-tertiary" disabled>Learn more</button>
+                </div>
+                <div class="code-block">
+                    <pre>
+/* Styles */
+padding: 12px 24px;
+background: transparent;
+color: #0066CC;
+border: none;
+font-size: 16px;
+font-weight: 600;
+</pre>
+                </div>
+            </div>
+
+            <div class="component-showcase">
+                <h4>Destructive Buttons</h4>
+                <p class="component-description">Use for destructive actions like delete or remove.</p>
+                <div class="button-group">
+                    <button class="btn btn-danger">Delete account</button>
+                    <button class="btn btn-danger" disabled>Delete account</button>
+                </div>
+            </div>
+
+            <h3>Button Sizes</h3>
+            <div class="component-showcase">
+                <div class="button-group">
+                    <button class="btn btn-primary btn-large">Large button</button>
+                    <button class="btn btn-primary">Default button</button>
+                    <button class="btn btn-primary btn-small">Small button</button>
+                </div>
+                <ul class="size-specs">
+                    <li><strong>Large:</strong> 16px padding top/bottom, 32px left/right, 18px font size</li>
+                    <li><strong>Default:</strong> 12px padding top/bottom, 24px left/right, 16px font size</li>
+                    <li><strong>Small:</strong> 8px padding top/bottom, 16px left/right, 14px font size</li>
+                </ul>
+            </div>
+
+            <div class="guidelines-box critical">
+                <h4>âš ï¸ CRITICAL: Button Text Capitalization Rules</h4>
+                <div class="grid-2">
+                    <div class="do-dont">
+                        <h5 class="do">âœ“ DO: Use Sentence case</h5>
+                        <ul>
+                            <li>"Save changes"</li>
+                            <li>"Create new project"</li>
+                            <li>"Add to cart"</li>
+                            <li>"Learn more"</li>
+                            <li>"Sign in"</li>
+                        </ul>
+                        <p><strong>Rule:</strong> Only capitalize the first word and proper nouns</p>
+                    </div>
+                    <div class="do-dont">
+                        <h5 class="dont">âœ— DON'T: Use Title Case or ALL CAPS</h5>
+                        <ul>
+                            <li><del>"Save Changes"</del></li>
+                            <li><del>"Create New Project"</del></li>
+                            <li><del>"ADD TO CART"</del></li>
+                            <li><del>"LEARN MORE"</del></li>
+                            <li><del>"Sign In"</del></li>
+                        </ul>
+                        <p><strong>Why:</strong> Title case and ALL CAPS reduce readability and appear outdated</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="guidelines-box">
+                <h4>Button Best Practices</h4>
+                <ul>
+                    <li><strong>Clear Labels:</strong> Use action verbs that clearly describe what happens (e.g., "Save changes" not just "Submit")</li>
+                    <li><strong>Consistent Placement:</strong> Primary actions go on the right, secondary on the left</li>
+                    <li><strong>Loading States:</strong> Show a spinner and disable during async operations</li>
+                    <li><strong>Minimum Touch Target:</strong> 44Ã—44 pixels minimum for mobile</li>
+                    <li><strong>Icon Placement:</strong> Icons go to the left of text, with 8px spacing</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Forms -->
+        <section id="forms" class="section">
+            <h2>Forms</h2>
+            <p>Forms should be clear, accessible, and easy to complete.</p>
+
+            <div class="component-showcase">
+                <h4>Input Fields</h4>
+                <div class="form-example">
+                    <label for="example-input" class="form-label">Email address</label>
+                    <input type="email" id="example-input" class="form-input" placeholder="your.email@example.com">
+                    <p class="form-help">We'll never share your email with anyone else.</p>
+                </div>
+                
+                <div class="form-example">
+                    <label for="example-input-error" class="form-label">Password</label>
+                    <input type="password" id="example-input-error" class="form-input error" placeholder="Enter password">
+                    <p class="form-error">Password must be at least 8 characters long.</p>
+                </div>
+            </div>
+
+            <div class="guidelines-box">
+                <h4>Form Best Practices</h4>
+                <ul>
+                    <li><strong>Labels:</strong> Always visible, positioned above the input, sentence case</li>
+                    <li><strong>Placeholders:</strong> Use for examples, not required instructions</li>
+                    <li><strong>Help Text:</strong> Provide guidance below the input when needed</li>
+                    <li><strong>Error Messages:</strong> Specific, actionable, and friendly</li>
+                    <li><strong>Required Fields:</strong> Mark with an asterisk (*) in the label</li>
+                    <li><strong>Validation:</strong> Validate on blur, not keystroke (except for passwords)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Cards -->
+        <section id="cards" class="section">
+            <h2>Cards</h2>
+            <p>Cards contain content and actions about a single subject.</p>
+
+            <div class="component-showcase">
+                <div class="card-example">
+                    <div class="card">
+                        <h3>Card Title</h3>
+                        <p>This is a standard card with a title, body text, and an action button. Cards help organize content into digestible chunks.</p>
+                        <button class="btn btn-primary">Take action</button>
+                    </div>
+                </div>
+                <div class="code-block">
+                    <pre>
+/* Styles */
+background: #FFFFFF;
+border: 1px solid #DEE2E6;
+border-radius: 8px;
+padding: 24px;
+box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+</pre>
+                </div>
+            </div>
+
+            <div class="guidelines-box">
+                <h4>Card Guidelines</h4>
+                <ul>
+                    <li><strong>Content Hierarchy:</strong> Title â†’ description â†’ actions (top to bottom)</li>
+                    <li><strong>Padding:</strong> 24px on all sides</li>
+                    <li><strong>Border Radius:</strong> 8px for modern look</li>
+                    <li><strong>Elevation:</strong> Subtle shadow for depth</li>
+                    <li><strong>Actions:</strong> Maximum 2 actions per card</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <section id="navigation" class="section">
+            <h2>Navigation</h2>
+            <p>Navigation should be intuitive and consistent across the application.</p>
+
+            <div class="guidelines-box">
+                <h4>Navigation Principles</h4>
+                <ul>
+                    <li><strong>Clarity:</strong> Use clear, descriptive labels (Title Case for nav items)</li>
+                    <li><strong>Consistency:</strong> Keep navigation in the same location</li>
+                    <li><strong>Hierarchy:</strong> Organize by importance and frequency of use</li>
+                    <li><strong>Active State:</strong> Clearly indicate current location</li>
+                    <li><strong>Mobile:</strong> Use hamburger menu for responsive layouts</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Web Guidelines -->
+        <section id="web" class="section">
+            <h2>Web Guidelines</h2>
+            <p>Specific guidelines for web applications and websites.</p>
+
+            <div class="grid-2">
+                <div class="info-box">
+                    <h4>Responsive Breakpoints</h4>
+                    <ul>
+                        <li><strong>Mobile:</strong> 320px - 767px</li>
+                        <li><strong>Tablet:</strong> 768px - 1023px</li>
+                        <li><strong>Desktop:</strong> 1024px - 1439px</li>
+                        <li><strong>Large Desktop:</strong> 1440px+</li>
+                    </ul>
+                </div>
+                <div class="info-box">
+                    <h4>Grid System</h4>
+                    <ul>
+                        <li><strong>Columns:</strong> 12-column grid</li>
+                        <li><strong>Gutter:</strong> 24px (16px on mobile)</li>
+                        <li><strong>Max Width:</strong> 1440px container</li>
+                        <li><strong>Margin:</strong> 24px on sides</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="guidelines-box">
+                <h4>Web Performance</h4>
+                <ul>
+                    <li><strong>Images:</strong> Use WebP format with fallbacks</li>
+                    <li><strong>Loading:</strong> Lazy load images below the fold</li>
+                    <li><strong>Fonts:</strong> Subset fonts to reduce file size</li>
+                    <li><strong>Caching:</strong> Cache static assets aggressively</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Social Media Guidelines -->
+        <section id="social" class="section">
+            <h2>Social Media Guidelines</h2>
+            <p>Standards for creating social media graphics and content.</p>
+
+            <h3>Image Dimensions</h3>
+            <div class="social-specs">
+                <div class="spec-card">
+                    <h4>Instagram</h4>
+                    <ul>
+                        <li>Feed Post: 1080 Ã— 1080px (1:1)</li>
+                        <li>Story: 1080 Ã— 1920px (9:16)</li>
+                        <li>Profile: 320 Ã— 320px</li>
+                    </ul>
+                </div>
+                <div class="spec-card">
+                    <h4>Facebook</h4>
+                    <ul>
+                        <li>Feed Post: 1200 Ã— 630px</li>
+                        <li>Cover Photo: 820 Ã— 312px</li>
+                        <li>Profile: 180 Ã— 180px</li>
+                    </ul>
+                </div>
+                <div class="spec-card">
+                    <h4>Twitter/X</h4>
+                    <ul>
+                        <li>Feed Post: 1200 Ã— 675px (16:9)</li>
+                        <li>Header: 1500 Ã— 500px</li>
+                        <li>Profile: 400 Ã— 400px</li>
+                    </ul>
+                </div>
+                <div class="spec-card">
+                    <h4>LinkedIn</h4>
+                    <ul>
+                        <li>Feed Post: 1200 Ã— 627px</li>
+                        <li>Cover Photo: 1584 Ã— 396px</li>
+                        <li>Profile: 400 Ã— 400px</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="guidelines-box">
+                <h4>Social Media Best Practices</h4>
+                <ul>
+                    <li><strong>Safe Zones:</strong> Keep important content 10% away from edges</li>
+                    <li><strong>Text:</strong> Maximum 20% of image should be text (except for stories)</li>
+                    <li><strong>File Size:</strong> Keep under 5MB for optimal loading</li>
+                    <li><strong>Format:</strong> Use PNG for graphics with text, JPG for photos</li>
+                    <li><strong>Branding:</strong> Include logo in bottom right corner</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Print Guidelines -->
+        <section id="print" class="section">
+            <h2>Print Guidelines</h2>
+            <p>Standards for creating print materials like brochures, business cards, and posters.</p>
+
+            <div class="guidelines-box">
+                <h4>Technical Specifications</h4>
+                <ul>
+                    <li><strong>Resolution:</strong> Minimum 300 DPI for print quality</li>
+                    <li><strong>Color Mode:</strong> CMYK (not RGB)</li>
+                    <li><strong>Bleed:</strong> 3mm (.125 inch) on all sides</li>
+                    <li><strong>Safe Zone:</strong> Keep text 5mm from trim edge</li>
+                    <li><strong>File Format:</strong> PDF/X-1a or PDF/X-4 for printing</li>
+                </ul>
+            </div>
+
+            <h3>Common Print Sizes</h3>
+            <div class="print-specs">
+                <div class="spec-card">
+                    <h4>Business Cards</h4>
+                    <p>3.5 Ã— 2 inches (89 Ã— 51mm)</p>
+                </div>
+                <div class="spec-card">
+                    <h4>Letterhead</h4>
+                    <p>8.5 Ã— 11 inches (216 Ã— 279mm)</p>
+                </div>
+                <div class="spec-card">
+                    <h4>Flyer</h4>
+                    <p>8.5 Ã— 11 inches (A4)</p>
+                </div>
+                <div class="spec-card">
+                    <h4>Poster</h4>
+                    <p>18 Ã— 24 inches / 24 Ã— 36 inches</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h4>Print Color Conversion</h4>
+                <p>When converting web colors to print, use these CMYK values:</p>
+                <ul>
+                    <li><strong>Primary Blue (#0066CC):</strong> C:100 M:60 Y:0 K:0</li>
+                    <li><strong>Success Green (#28A745):</strong> C:75 M:0 Y:100 K:0</li>
+                    <li><strong>Text Primary (#212529):</strong> C:70 M:65 Y:64 K:85</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Resources -->
+        <section id="resources" class="section">
+            <h2>Resources</h2>
+            <p>Download templates and access design tools.</p>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Figma Library</h3>
+                    <p>Access our complete component library in Figma with all styles, components, and templates.</p>
+                    <button class="btn btn-primary">Open in Figma</button>
+                </div>
+                <div class="card">
+                    <h3>Brand Assets</h3>
+                    <p>Download logos, icons, and other brand assets for use in your projects.</p>
+                    <button class="btn btn-secondary">Download assets</button>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h4>Helpful Tools</h4>
+                <ul>
+                    <li><strong>WebAIM Contrast Checker:</strong> Test color contrast ratios</li>
+                    <li><strong>Figma Plugins:</strong> Design Lint, Stark (accessibility checker)</li>
+                    <li><strong>Color Palette Generators:</strong> Coolors, Adobe Color</li>
+                    <li><strong>Type Scale Calculator:</strong> Type-scale.com</li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <h4>Questions or Feedback?</h4>
+                <p>If you have questions about the design system or suggestions for improvement, please reach out to the design team.</p>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Design System Documentation v1.0 | Last updated: October 2025</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
