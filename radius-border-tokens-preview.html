@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radius & Border Tokens - Design System</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="assets/css/styles-multi-brand.css">
+    <style>
+        /* Token-specific styles */
+        .token-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .token-card {
+            border: 1px solid #DEE2E6;
+            border-radius: 8px;
+            padding: 20px;
+            background-color: white;
+            transition: all 0.2s;
+        }
+
+        .token-card:hover {
+            border-color: #ADB5BD;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .token-name {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+            color: #212529;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .token-value {
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 13px;
+            color: #1676E0;
+            margin-bottom: 8px;
+        }
+
+        .token-description {
+            font-size: 13px;
+            color: #6C757D;
+            line-height: 1.4;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        /* Radius Examples */
+        .radius-example {
+            width: 100%;
+            height: 80px;
+            background: #23315B;
+            margin: 16px 0 12px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 500;
+            font-size: 14px;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        /* Border Width Examples */
+        .border-example {
+            width: 100%;
+            height: 80px;
+            background: #F8F9FA;
+            margin: 16px 0 12px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #212529;
+            font-weight: 500;
+            border-style: solid;
+            border-color: #23315B;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        /* Border Color Examples */
+        .border-color-example {
+            width: 100%;
+            height: 80px;
+            background: #F8F9FA;
+            margin: 16px 0 12px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #212529;
+            font-weight: 500;
+            border-style: solid;
+            border-width: 4px;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .subsection {
+            background-color: #F8F9FA;
+            padding: 32px;
+            border-radius: 8px;
+            margin-bottom: 48px;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 22px;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 24px;
+            color: #212529;
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    
+    <!-- Overlay for mobile -->
+    <div class="sidebar-overlay"></div>
+    
+    <nav class="sidebar">
+        <div class="logo">
+            <h2>Design System</h2>
+            <p class="subtitle">Multi-Brand</p>
+        </div>
+        
+        <!-- Brand Switcher -->
+        <div class="brand-switcher">
+            <label for="brand-select">View Brand:</label>
+            <select id="brand-select" class="brand-dropdown">
+                <option value="tmg">TMG</option>
+                <option value="tln">TLN</option>
+                <option value="mediaset">Mediaset Italia</option>
+                <option value="univision">Univision Canada</option>
+            </select>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="index-multi-brand.html#elements">Elements</a>
+                <ul class="sub-nav">
+                    <li><a href="index-multi-brand.html#spacing">Spacing</a></li>
+                    <li><a href="index-multi-brand.html#colors">Colors</a></li>
+                    <li><a href="index-multi-brand.html#typography">Typography</a></li>
+                    <li><a href="index-multi-brand.html#logos">Logos</a></li>
+                    <li><a href="index-multi-brand.html#borders">Borders</a></li>
+                    <li><a href="index-multi-brand.html#accessibility">Accessibility</a></li>
+                </ul>
+            </li>
+            <li><a href="index-multi-brand.html#components">Components</a>
+                <ul class="sub-nav">
+                    <li><a href="index-multi-brand.html#buttons">Buttons</a></li>
+                    <li><a href="index-multi-brand.html#social-media">Social Media</a></li>
+                </ul>
+            </li>
+            <li><a href="index-multi-brand.html#guidelines">Guidelines</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <h1>Design System Tokens</h1>
+        <p style="color: #6C757D; margin-bottom: 48px; font-size: 16px;">Radius & Border tokens for 8px grid system</p>
+
+        <!-- RADIUS SECTION -->
+        <div class="subsection">
+            <h2 class="section-title">Border Radius</h2>
+            <div class="token-grid">
+                <div class="token-card">
+                    <div class="token-name">border-radius-none</div>
+                    <div class="token-value">0px</div>
+                    <div class="radius-example" style="border-radius: 0px;">0px</div>
+                    <div class="token-description">No radius - sharp corners</div>
+                </div>
+
+                <div class="token-card">
+                    <div class="token-name">border-radius-1</div>
+                    <div class="token-value">2px</div>
+                    <div class="radius-example" style="border-radius: 2px;">2px</div>
+                    <div class="token-description">Extra small radius - subtle rounding</div>
+                </div>
+
+                <div class="token-card">
+                    <div class="token-name">border-radius-2</div>
+                    <div class="token-value">4px</div>
+                    <div class="radius-example" style="border-radius: 4px;">4px</div>
+                    <div class="token-description">Small radius - cards, small buttons</div>
+                </div>
+
+                <div class="token-card">
+                    <div class="token-name">border-radius-3</div>
+                    <div class="token-value">8px</div>
+                    <div class="radius-example" style="border-radius: 8px;">8px</div>
+                    <div class="token-description">Medium radius - default for most components</div>
+                </div>
+
+                <div class="token-card">
+                    <div class="token-name">border-radius-4</div>
+                    <div class="token-value">12px</div>
+                    <div class="radius-example" style="border-radius: 12px;">12px</div>
+                    <div class="token-description">Large radius - cards, modals</div>
+                </div>
+
+                <div class="token-card">
+                    <div class="token-name">border-radius-5</div>
+                    <div class="token-value">16px</div>
+                    <div class="radius-example" style="border-radius: 16px;">16px</div>
+                    <div class="token-description">Extra large radius - prominent cards</div>
+                </div>
+
+                <div class="token-card">
+                    <div class="token-name">border-radius-6</div>
+                    <div class="token-value">24px</div>
+                    <div class="radius-example" style="border-radius: 24px;">24px</div>
+                    <div class="token-description">2X large radius - hero sections, large cards</div>
+                </div>
+
+                <div class="token-card">
+                    <div class="token-name">border-radius-7</div>
+                    <div class="token-value">32px</div>
+                    <div class="radius-example" style="border-radius: 32px;">32px</div>
+                    <div class="token-description">3X large radius - very rounded elements</div>
+                </div>
+
+                <div class="token-card">
+                    <div class="token-name">border-radius-full</div>
+                    <div class="token-value">9999px</div>
+                    <div class="radius-example" style="border-radius: 9999px;">9999px</div>
+                    <div class="token-description">Fully rounded - pills, avatars, circular buttons</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BORDER WIDTH SECTION -->
+        <div class="subsection">
+            <h2 class="section-title">Border Width</h2>
+            <div class="token-grid">
+                <div class="token-card">
+                    <div class="token-name">border-width-none</div>
+                    <div class="token-value">0px</div>
+                    <div class="border-example" style="border-width: 0px;">0px</div>
+                    <div class="token-description">No border</div>
+                </div>
+
+                <div class="token-card">
+                    <div class="token-name">border-width-1</div>
+                    <div class="token-value">2px</div>
+                    <div class="border-example" style="border-width: 2px;">2px</div>
+                    <div class="token-description">Thin border - default for most components</div>
+                </div>
+
+                <div class="token-card">
+                    <div class="token-name">border-width-2</div>
+                    <div class="token-value">4px</div>
+                    <div class="border-example" style="border-width: 4px;">4px</div>
+                    <div class="token-description">Base border - emphasis, focus states</div>
+                </div>
+
+                <div class="token-card">
+                    <div class="token-name">border-width-3</div>
+                    <div class="token-value">8px</div>
+                    <div class="border-example" style="border-width: 8px;">8px</div>
+                    <div class="token-description">Thick border - strong emphasis, selected states</div>
+                </div>
+
+                <div class="token-card">
+                    <div class="token-name">border-width-4</div>
+                    <div class="token-value">12px</div>
+                    <div class="border-example" style="border-width: 12px;">12px</div>
+                    <div class="token-description">Heavy border - decorative, special emphasis</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BORDER COLOR SECTION -->
+        <div class="subsection">
+            <h2 class="section-title">Border Color</h2>
+            <div class="token-grid">
+                <div class="token-card">
+                    <div class="token-name">border-color-neutral</div>
+                    <div class="token-value">#B1B7BA</div>
+                    <div class="border-color-example" style="border-color: #B1B7BA;">Neutral</div>
+                    <div class="token-description">Default borders for structure, separation, and non-interactive elements</div>
+                </div>
+
+                <div class="token-card">
+                    <div class="token-name">border-color-error</div>
+                    <div class="token-value">#BD180F</div>
+                    <div class="border-color-example" style="border-color: #BD180F;">Error</div>
+                    <div class="token-description">Error states, invalid fields, required attention</div>
+                </div>
+
+                <div class="token-card">
+                    <div class="token-name">border-color-active</div>
+                    <div class="token-value">#344D76</div>
+                    <div class="border-color-example" style="border-color: #344D76;">Active</div>
+                    <div class="token-description">Active/selected states, high-visibility interaction cues</div>
+                </div>
+
+                <div class="token-card">
+                    <div class="token-name">border-color-warning</div>
+                    <div class="token-value">#F58220</div>
+                    <div class="border-color-example" style="border-color: #F58220;">Warning</div>
+                    <div class="token-description">Warning states, caution indicators, or attention-required messages</div>
+                </div>
+
+                <div class="token-card">
+                    <div class="token-name">border-color-success</div>
+                    <div class="token-value">#42a047</div>
+                    <div class="border-color-example" style="border-color: #42a047;">Success</div>
+                    <div class="token-description">Successful actions, confirmations, and completed processes.</div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Multi-Brand Design System v1.0 | Last updated: October 2025</p>
+        </footer>
+    </main>
+
+    <script>
+        // Mobile menu toggle functionality
+        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+        const sidebar = document.querySelector('.sidebar');
+        const sidebarOverlay = document.querySelector('.sidebar-overlay');
+        
+        function toggleMobileMenu() {
+            sidebar.classList.toggle('open');
+            sidebarOverlay.classList.toggle('active');
+            mobileMenuToggle.classList.toggle('active');
+        }
+        
+        if (mobileMenuToggle) {
+            mobileMenuToggle.addEventListener('click', toggleMobileMenu);
+        }
+        if (sidebarOverlay) {
+            sidebarOverlay.addEventListener('click', toggleMobileMenu);
+        }
+        
+        // Close menu when clicking on a nav link (mobile only)
+        const navLinks = document.querySelectorAll('.nav-links a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

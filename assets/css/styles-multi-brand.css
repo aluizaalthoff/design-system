@@ -200,9 +200,10 @@ h3 {
 
 h4 {
     font-family: 'Montserrat', sans-serif;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 600;
     margin-bottom: 8px;
+    margin-top: var(--spacing-lg);
 }
 
 h5 {
@@ -356,9 +357,10 @@ h5 {
 }
 
 .subsection {
-    margin-top: var(--spacing-xl);
-    padding-top: var(--spacing-xl);
-    border-top: 1px solid var(--border-color);
+    margin-top: var(--spacing-2xl);
+    padding-top: var(--spacing-2xl);
+    border-top: 2px solid var(--border-color);
+    margin-bottom: var(--spacing-xl);
 }
 
 .subsection:first-of-type {
@@ -446,29 +448,7 @@ h5 {
 
 .brand-showcase {
     margin: var(--spacing-xl) 0;
-    padding: var(--spacing-lg);
-    border: 2px solid var(--border-color);
-    border-radius: 8px;
-}
-
-.brand-showcase[data-brand="tmg"] {
-    border-left-color: var(--border-color);
-    border-left-width: 2px;
-}
-
-.brand-showcase[data-brand="tln"] {
-    border-left-color: var(--border-color);
-    border-left-width: 2px;
-}
-
-.brand-showcase[data-brand="mediaset"] {
-    border-left-color: var(--border-color);
-    border-left-width: 2px;
-}
-
-.brand-showcase[data-brand="univision"] {
-    border-left-color: var(--border-color);
-    border-left-width: 2px;
+    padding: 0;
 }
 
 .brand-name {
