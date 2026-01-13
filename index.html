@@ -3,750 +3,2092 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Design System Documentation</title>
-    <link rel="stylesheet" href="assets/css/styles.css">
+    <title>Multi-Brand Design System</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="assets/css/styles-multi-brand.css">
+    <style>
+        @font-face {
+            font-family: 'Sofia Pro';
+            src: url('assets/fonts/SofiaPro-Regular.woff2') format('woff2'),
+                 url('assets/fonts/SofiaPro-Regular.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Lemon Milk';
+            src: url('assets/fonts/LemonMilk-Bold.woff2') format('woff2'),
+                 url('assets/fonts/LemonMilk-Bold.woff') format('woff');
+            font-weight: 700;
+            font-style: normal;
+        }
+    </style>
 </head>
 <body>
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    
+    <!-- Overlay for mobile -->
+    <div class="sidebar-overlay"></div>
+    
     <nav class="sidebar">
         <div class="logo">
             <h2>Design System</h2>
+            <p class="subtitle">Multi-Brand</p>
         </div>
+        
+        <!-- Brand Switcher -->
+        <div class="brand-switcher">
+            <label for="brand-select">View Brand:</label>
+            <select id="brand-select" class="brand-dropdown">
+                <option value="tmg">TMG</option>
+                <option value="tln">TLN</option>
+                <option value="mediaset">Mediaset Italia</option>
+                <option value="univision">Univision Canada</option>
+                <option value="salsa">Salsa</option>
+            </select>
+        </div>
+        
         <ul class="nav-links">
-            <li><a href="#introduction">Introduction</a></li>
-            <li><a href="#foundations">Foundations</a>
+            <li><a href="#elements">Elements</a>
                 <ul class="sub-nav">
+                    <li><a href="#spacing">Spacing</a></li>
                     <li><a href="#colors">Colors</a></li>
                     <li><a href="#typography">Typography</a></li>
-                    <li><a href="#spacing">Spacing</a></li>
-                    <li><a href="#iconography">Iconography</a></li>
+                    <li><a href="#logos">Logos</a></li>
+                    <li><a href="#borders">Borders</a></li>
+                    <li><a href="#accessibility">Accessibility</a></li>
                 </ul>
             </li>
             <li><a href="#components">Components</a>
                 <ul class="sub-nav">
                     <li><a href="#buttons">Buttons</a></li>
-                    <li><a href="#forms">Forms</a></li>
-                    <li><a href="#cards">Cards</a></li>
-                    <li><a href="#navigation">Navigation</a></li>
+                    <li><a href="#social-media">Social Media</a></li>
                 </ul>
             </li>
-            <li><a href="#guidelines">Guidelines</a>
-                <ul class="sub-nav">
-                    <li><a href="#web">Web</a></li>
-                    <li><a href="#social">Social Media</a></li>
-                    <li><a href="#print">Print</a></li>
-                </ul>
-            </li>
-            <li><a href="#resources">Resources</a></li>
+            <li><a href="#guidelines">Guidelines</a></li>
         </ul>
     </nav>
 
     <main class="content">
-        <!-- Introduction -->
-        <section id="introduction" class="section">
-            <h1>Design System Documentation</h1>
-            <p class="lead">A comprehensive guide to maintaining consistency across all brand touchpoints.</p>
-            
-            <div class="info-box">
-                <h3>Purpose</h3>
-                <p>This design system ensures visual and functional consistency across web, social media, and print materials. By following these guidelines, we maintain a cohesive brand identity while improving efficiency in design and development.</p>
-            </div>
+        <!-- Elements -->
+        <section id="elements" class="section universal-section">
+            <h2>Elements</h2>
 
-            <div class="grid-2">
-                <div class="card">
-                    <h4>For Designers</h4>
-                    <p>Use this system to create consistent designs that align with our brand standards.</p>
-                </div>
-                <div class="card">
-                    <h4>For Developers</h4>
-                    <p>Implement these components and styles to ensure technical consistency.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Colors -->
-        <section id="colors" class="section">
-            <h2>Colors</h2>
-            <p>Our color palette is designed for accessibility and brand consistency.</p>
-
-            <h3>Primary Colors</h3>
-            <div class="color-grid">
-                <div class="color-card">
-                    <div class="color-swatch" style="background-color: #0066CC;"></div>
-                    <div class="color-info">
-                        <h4>Primary Blue</h4>
-                        <p class="color-code">#0066CC</p>
-                        <p class="color-rgb">RGB: 0, 102, 204</p>
-                        <p class="usage">Use for: Primary actions, links, key highlights</p>
+            <div id="spacing" class="subsection" style="background-color: #F8F9FA; padding: 32px; border-radius: 8px; margin-bottom: 48px;">
+                <h3 style="font-size: 22px; margin-top: 0;">Spacing System</h3>
+                <p>All brands use the same 8-point spacing grid:</p>
+                
+                <div class="spacing-scale-multi">
+                    <div class="spacing-item-multi">
+                        <div class="spacing-visual-multi" style="width: 4px;"></div>
+                        <span>4px</span>
                     </div>
-                </div>
-                <div class="color-card">
-                    <div class="color-swatch" style="background-color: #004C99;"></div>
-                    <div class="color-info">
-                        <h4>Primary Blue Dark</h4>
-                        <p class="color-code">#004C99</p>
-                        <p class="color-rgb">RGB: 0, 76, 153</p>
-                        <p class="usage">Use for: Hover states, emphasis</p>
+                    <div class="spacing-item-multi">
+                        <div class="spacing-visual-multi" style="width: 8px;"></div>
+                        <span>8px</span>
+                    </div>
+                    <div class="spacing-item-multi">
+                        <div class="spacing-visual-multi" style="width: 16px;"></div>
+                        <span>16px</span>
+                    </div>
+                    <div class="spacing-item-multi">
+                        <div class="spacing-visual-multi" style="width: 24px;"></div>
+                        <span>24px</span>
+                    </div>
+                    <div class="spacing-item-multi">
+                        <div class="spacing-visual-multi" style="width: 32px;"></div>
+                        <span>32px</span>
+                    </div>
+                    <div class="spacing-item-multi">
+                        <div class="spacing-visual-multi" style="width: 48px;"></div>
+                        <span>48px</span>
+                    </div>
+                    <div class="spacing-item-multi">
+                        <div class="spacing-visual-multi" style="width: 64px;"></div>
+                        <span>64px</span>
                     </div>
                 </div>
             </div>
 
-            <h3>Secondary Colors</h3>
-            <div class="color-grid">
-                <div class="color-card">
-                    <div class="color-swatch" style="background-color: #28A745;"></div>
-                    <div class="color-info">
-                        <h4>Success Green</h4>
-                        <p class="color-code">#28A745</p>
-                        <p class="color-rgb">RGB: 40, 167, 69</p>
-                        <p class="usage">Use for: Success messages, confirmation states</p>
-                    </div>
-                </div>
-                <div class="color-card">
-                    <div class="color-swatch" style="background-color: #DC3545;"></div>
-                    <div class="color-info">
-                        <h4>Error Red</h4>
-                        <p class="color-code">#DC3545</p>
-                        <p class="color-rgb">RGB: 220, 53, 69</p>
-                        <p class="usage">Use for: Error messages, destructive actions</p>
-                    </div>
-                </div>
-                <div class="color-card">
-                    <div class="color-swatch" style="background-color: #FFC107;"></div>
-                    <div class="color-info">
-                        <h4>Warning Yellow</h4>
-                        <p class="color-code">#FFC107</p>
-                        <p class="color-rgb">RGB: 255, 193, 7</p>
-                        <p class="usage">Use for: Warning messages, caution states</p>
-                    </div>
-                </div>
-            </div>
+            <div id="colors" class="subsection" style="background-color: #F8F9FA; padding: 32px; border-radius: 8px; margin-bottom: 48px;">
+                <h3 style="font-size: 22px; margin-top: 0;">Color Systems</h3>
+                <p>Each brand applies its own palette while fitting inside the shared system.</p>
 
-            <h3>Neutral Colors</h3>
-            <div class="color-grid">
-                <div class="color-card">
-                    <div class="color-swatch" style="background-color: #212529;"></div>
-                    <div class="color-info">
-                        <h4>Text Primary</h4>
-                        <p class="color-code">#212529</p>
-                        <p class="color-rgb">RGB: 33, 37, 41</p>
-                        <p class="usage">Use for: Primary text, headlines</p>
-                    </div>
-                </div>
-                <div class="color-card">
-                    <div class="color-swatch" style="background-color: #6C757D;"></div>
-                    <div class="color-info">
-                        <h4>Text Secondary</h4>
-                        <p class="color-code">#6C757D</p>
-                        <p class="color-rgb">RGB: 108, 117, 125</p>
-                        <p class="usage">Use for: Secondary text, captions</p>
-                    </div>
-                </div>
-                <div class="color-card">
-                    <div class="color-swatch" style="background-color: #F8F9FA; border: 1px solid #DEE2E6;"></div>
-                    <div class="color-info">
-                        <h4>Background Light</h4>
-                        <p class="color-code">#F8F9FA</p>
-                        <p class="color-rgb">RGB: 248, 249, 250</p>
-                        <p class="usage">Use for: Backgrounds, subtle highlights</p>
-                    </div>
-                </div>
-                <div class="color-card">
-                    <div class="color-swatch" style="background-color: #FFFFFF; border: 1px solid #DEE2E6;"></div>
-                    <div class="color-info">
-                        <h4>White</h4>
-                        <p class="color-code">#FFFFFF</p>
-                        <p class="color-rgb">RGB: 255, 255, 255</p>
-                        <p class="usage">Use for: Backgrounds, cards, containers</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="guidelines-box">
-                <h4>Accessibility Guidelines</h4>
+            <div class="info-box" style="margin-bottom: var(--spacing-xl);">
+                <h4>Brand Relationships</h4>
+                <p><strong>TMG</strong> is the foundational brand with its own color palette and typography (Gotham for headings, Roboto for body copy, Montserrat online, Aptos for presentations).</p>
                 <ul>
-                    <li><strong>Contrast Ratio:</strong> Maintain a minimum 4.5:1 contrast ratio for normal text and 3:1 for large text</li>
-                    <li><strong>Color Independence:</strong> Never use color alone to convey information. Always pair with text, icons, or patterns</li>
-                    <li><strong>Test Your Designs:</strong> Use tools like WebAIM Contrast Checker to verify accessibility</li>
+                    <li><strong>TLN:</strong> Uses TMG fonts but has its own unique color palette, primarily TLN Red (RGB 225, 34, 27)</li>
+                    <li><strong>Mediaset:</strong> Uses TMG colors and fonts, primarily Petrol (#034E65)</li>
+                    <li><strong>Univision:</strong> Uses TMG colors and fonts, primarily Rubine Pink (#CB1D57)</li>
                 </ul>
+                <p>This shared foundation ensures consistency while allowing brands to maintain their distinct identities where needed.</p>
             </div>
-        </section>
-
-        <!-- Typography -->
-        <section id="typography" class="section">
-            <h2>Typography</h2>
-            <p>Consistent typography creates visual hierarchy and improves readability.</p>
-
-            <div class="type-specimen">
-                <h3>Font Family</h3>
-                <div class="font-showcase">
-                    <div class="font-sample" style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
-                        <h1>Inter</h1>
-                        <p class="alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
-                        <p class="alphabet">abcdefghijklmnopqrstuvwxyz</p>
-                        <p class="alphabet">0123456789</p>
+                
+                <div class="brand-showcase" data-brand="tmg">
+                    <h4 class="brand-name">TMG</h4>
+                    <div class="color-grid-compact">
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #ED3926;"></div>
+                            <p class="color-name">Bright Red</p>
+                            <p class="color-code">#ED3926 / PMS Bright Red C</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #23315B;"></div>
+                            <p class="color-name">Navy Blue</p>
+                            <p class="color-code">#23315B / PMS 281C</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #F58220;"></div>
+                            <p class="color-name">Orange</p>
+                            <p class="color-code">#F58220 / PMS 151C</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #152039;"></div>
+                            <p class="color-name">Dark Navy</p>
+                            <p class="color-code">#152039 / PMS 2767</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #CB1D57;"></div>
+                            <p class="color-name">Rubine Pink</p>
+                            <p class="color-code">#CB1D57 / PMS Rubine Red C</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #0497AF;"></div>
+                            <p class="color-name">Cyan</p>
+                            <p class="color-code">#0497AF / PMS 7703C</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #482256;"></div>
+                            <p class="color-name">Purple</p>
+                            <p class="color-code">#482256 / PMS 525C</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #034E65;"></div>
+                            <p class="color-name">Petrol</p>
+                            <p class="color-code">#034E65 / PMS 3025C</p>
+                        </div>
                     </div>
                 </div>
-                <p class="type-note"><strong>Primary Font:</strong> Inter (or system font stack for web)</p>
-                <p class="type-note"><strong>Fallback:</strong> -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif</p>
+
+                <div class="brand-showcase" data-brand="tln">
+                    <h4 class="brand-name">TLN <span style="font-size: 14px; color: #6C757D; font-weight: normal;">(uses TMG fonts, own colors)</span></h4>
+                    
+                    <h5 style="margin-top: 16px; margin-bottom: 12px; font-size: 16px;">Primary Brand Palette</h5>
+                    <div class="color-grid-compact">
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: rgb(225, 34, 27);"></div>
+                            <p class="color-name">TLN Red (Primary)</p>
+                            <p class="color-code">RGB 225, 34, 27</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: rgb(253, 222, 53);"></div>
+                            <p class="color-name">Yellow</p>
+                            <p class="color-code">RGB 253, 222, 53</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: rgb(69, 196, 250);"></div>
+                            <p class="color-name">Cyan</p>
+                            <p class="color-code">RGB 69, 196, 250</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: rgb(16, 45, 77);"></div>
+                            <p class="color-name">Indigo</p>
+                            <p class="color-code">RGB 16, 45, 77</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: rgb(2, 121, 69);"></div>
+                            <p class="color-name">Green</p>
+                            <p class="color-code">RGB 2, 121, 69</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: rgb(96, 31, 120);"></div>
+                            <p class="color-name">Purple</p>
+                            <p class="color-code">RGB 96, 31, 120</p>
+                        </div>
+                    </div>
+                    
+                    <h5 style="margin-top: 20px; margin-bottom: 12px; font-size: 16px;">Secondary Accents</h5>
+                    <div class="color-grid-compact">
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: rgb(142, 25, 49);"></div>
+                            <p class="color-name">Burgundy</p>
+                            <p class="color-code">RGB 142, 25, 49</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: rgb(250, 101, 62);"></div>
+                            <p class="color-name">Tangerine</p>
+                            <p class="color-code">RGB 250, 101, 62</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: rgb(173, 255, 172);"></div>
+                            <p class="color-name">Teal</p>
+                            <p class="color-code">RGB 173, 255, 172</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: rgb(46, 229, 209);"></div>
+                            <p class="color-name">Aqua</p>
+                            <p class="color-code">RGB 46, 229, 209</p>
+                        </div>
+                    </div>
+                    
+                    <h5 style="margin-top: 20px; margin-bottom: 12px; font-size: 16px;">Neutrals</h5>
+                    <div class="color-grid-compact">
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: rgb(5, 15, 23);"></div>
+                            <p class="color-name">Rich Black</p>
+                            <p class="color-code">RGB 5, 15, 23</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: rgb(48, 57, 62);"></div>
+                            <p class="color-name">Dark Grey</p>
+                            <p class="color-code">RGB 48, 57, 62</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: rgb(251, 251, 255);"></div>
+                            <p class="color-name">Rich White</p>
+                            <p class="color-code">RGB 251, 251, 255</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: rgb(230, 231, 232);"></div>
+                            <p class="color-name">Light Grey</p>
+                            <p class="color-code">RGB 230, 231, 232</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="brand-showcase" data-brand="mediaset">
+                    <h4 class="brand-name">Mediaset <span style="font-size: 14px; color: #6C757D; font-weight: normal;">(uses TMG colors - primarily Petrol)</span></h4>
+                    <div class="color-grid-compact">
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #034E65;"></div>
+                            <p class="color-name">Petrol</p>
+                            <p class="color-code">#034E65 / PMS 3025C</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #ED3926;"></div>
+                            <p class="color-name">Bright Red</p>
+                            <p class="color-code">#ED3926 / PMS Bright Red C</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #23315B;"></div>
+                            <p class="color-name">Navy Blue</p>
+                            <p class="color-code">#23315B / PMS 281C</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #F58220;"></div>
+                            <p class="color-name">Orange</p>
+                            <p class="color-code">#F58220 / PMS 151C</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #152039;"></div>
+                            <p class="color-name">Dark Navy</p>
+                            <p class="color-code">#152039 / PMS 2767</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #CB1D57;"></div>
+                            <p class="color-name">Rubine Pink</p>
+                            <p class="color-code">#CB1D57 / PMS Rubine Red C</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #0497AF;"></div>
+                            <p class="color-name">Cyan</p>
+                            <p class="color-code">#0497AF / PMS 7703C</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #482256;"></div>
+                            <p class="color-name">Purple</p>
+                            <p class="color-code">#482256 / PMS 525C</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="brand-showcase" data-brand="univision">
+                    <h4 class="brand-name">Univision <span style="font-size: 14px; color: #6C757D; font-weight: normal;">(uses TMG colors - primarily Rubine Pink)</span></h4>
+                    <div class="color-grid-compact">
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #CB1D57;"></div>
+                            <p class="color-name">Rubine Pink</p>
+                            <p class="color-code">#CB1D57 / PMS Rubine Red C</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #ED3926;"></div>
+                            <p class="color-name">Bright Red</p>
+                            <p class="color-code">#ED3926 / PMS Bright Red C</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #23315B;"></div>
+                            <p class="color-name">Navy Blue</p>
+                            <p class="color-code">#23315B / PMS 281C</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #F58220;"></div>
+                            <p class="color-name">Orange</p>
+                            <p class="color-code">#F58220 / PMS 151C</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #152039;"></div>
+                            <p class="color-name">Dark Navy</p>
+                            <p class="color-code">#152039 / PMS 2767</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #034E65;"></div>
+                            <p class="color-name">Petrol</p>
+                            <p class="color-code">#034E65 / PMS 3025C</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #0497AF;"></div>
+                            <p class="color-name">Cyan</p>
+                            <p class="color-code">#0497AF / PMS 7703C</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #482256;"></div>
+                            <p class="color-name">Purple</p>
+                            <p class="color-code">#482256 / PMS 525C</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="brand-showcase" data-brand="salsa">
+                    <h4 class="brand-name">Salsa</h4>
+                    <div class="color-grid-compact">
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #2A0073;"></div>
+                            <p class="color-name">Dark Purple</p>
+                            <p class="color-code">#2A0073</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #FFBE0C;"></div>
+                            <p class="color-name">Yellow</p>
+                            <p class="color-code">#FFBE0C</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #E01E45;"></div>
+                            <p class="color-name">Watermelon</p>
+                            <p class="color-code">#E01E45</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #3986FF;"></div>
+                            <p class="color-name">Sky Blue</p>
+                            <p class="color-code">#3986FF</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #FB5607;"></div>
+                            <p class="color-name">Orange</p>
+                            <p class="color-code">#FB5607</p>
+                        </div>
+                        <div class="color-card-compact">
+                            <div class="color-swatch-compact" style="background-color: #8338EC;"></div>
+                            <p class="color-name">Purple</p>
+                            <p class="color-code">#8338EC</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tmg-color-system" class="subsection" data-brand="tmg" style="margin-top: 32px;">
+                    <h4>Complete Color System</h4>
+                    <p>For the full TMG color palette including all tints and shades, semantic color tokens.</p>
+                    <a href="tmg-colors-full-range.html" class="btn interactive-btn" data-default="#E02419" data-hover="#BD180F" data-pressed="#991008" style="display: inline-block; margin-top: 16px; text-decoration: none; background-color: #E02419; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s ease;">
+                        Complete Color System
+                    </a>
+                </div>
+
+                <div id="tln-color-system" class="subsection" data-brand="tln" style="margin-top: 32px;">
+                    <h4>Complete Color System</h4>
+                    <p>For the full TLN color palette including all tints and shades, semantic color tokens.</p>
+                    <a href="tln-colors-full-range.html" class="btn interactive-btn" data-default="#E02419" data-hover="#BD180F" data-pressed="#991008" style="display: inline-block; margin-top: 16px; text-decoration: none; background-color: #E02419; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s ease;">
+                        Complete Color System
+                    </a>
+                </div>
+
+                <div id="salsa-color-system" class="subsection" data-brand="salsa" style="margin-top: 32px;">
+                    <h4>Complete Color System</h4>
+                    <p>For the full Salsa color palette including all tints and shades, semantic color tokens.</p>
+                    <a href="salsa-colors-full-range.html" class="btn interactive-btn" data-default="#E02419" data-hover="#BD180F" data-pressed="#991008" style="display: inline-block; margin-top: 16px; text-decoration: none; background-color: #E02419; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s ease;">
+                        Complete Color System
+                    </a>
+                </div>
             </div>
 
-            <h3>Type Scale</h3>
-            <div class="type-scale">
-                <div class="type-example">
-                    <h1 class="display-1">Display 1</h1>
-                    <p class="type-specs">48px / 3rem | Bold | Line Height: 1.2</p>
-                    <p class="usage">Use for: Hero headlines, landing pages</p>
+            <div id="typography" class="subsection" style="background-color: #F8F9FA; padding: 32px; border-radius: 8px; margin-bottom: 48px;">
+                <h3 style="font-size: 22px; margin-top: 0;">Typography</h3>
+                <p>Typography combines universal capitalization rules with brand-specific font families.</p>
+                
+                <div class="brand-showcase" data-brand="tmg">
+                    <h4 class="brand-name">TMG Typography System</h4>
+                    
+                    <div class="font-specimen-compact" style="margin-bottom: 16px;">
+                        <p class="font-name">Gotham - Headings & Brand</p>
+                        <p class="font-sample" style="font-family: 'Gotham', 'Montserrat', sans-serif; font-weight: 700;">The quick brown fox jumps over the lazy dog</p>
+                        <p class="font-use">Main brand font for headings, titles, and brand materials (requires license)</p>
+                    </div>
+                    
+                    <div class="font-specimen-compact" style="margin-bottom: 16px;">
+                        <p class="font-name">Roboto - Body Copy</p>
+                        <p class="font-sample" style="font-family: 'Roboto', sans-serif;">The quick brown fox jumps over the lazy dog</p>
+                        <p class="font-use">Body text, paragraphs, general content</p>
+                    </div>
+                    
+                    <div class="font-specimen-compact" style="margin-bottom: 16px;">
+                        <p class="font-name">Montserrat - Online/Web</p>
+                        <p class="font-sample" style="font-family: 'Montserrat', sans-serif;">The quick brown fox jumps over the lazy dog</p>
+                        <p class="font-use">Web applications and online platforms</p>
+                    </div>
+                    
+                    <div class="font-specimen-compact">
+                        <p class="font-name">Aptos - Presentations Only</p>
+                        <p class="font-sample" style="font-family: 'Aptos', 'Calibri', sans-serif;">The quick brown fox jumps over the lazy dog</p>
+                        <p class="font-use">Microsoft PowerPoint presentations (native to Microsoft Office)</p>
+                    </div>
+                    
+                    <div style="margin-top: 24px;">
+                        <a href="https://tlntv-my.sharepoint.com/:f:/g/personal/graphics_tlnmediagroup_com/IgCLkIggAEgsQb0wtCEiEfuKAcmDAtA0iRCKdp4h0zvlqcY?e=TA0ghr" class="btn interactive-btn" data-default="#E02419" data-hover="#BD180F" data-pressed="#991008" style="display: inline-block; text-decoration: none; background-color: #E02419; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s ease;" target="_blank">Download Fonts</a>
+                        <p style="margin-top: 12px; font-size: 14px; color: #6C757D; font-style: italic;">Note: Files should be copied to your computer. Never delete files from the original folder.</p>
+                    </div>
                 </div>
-                <div class="type-example">
-                    <h1>Heading 1</h1>
-                    <p class="type-specs">32px / 2rem | Bold | Line Height: 1.3</p>
-                    <p class="usage">Use for: Page titles, main sections</p>
+
+                <div class="brand-showcase" data-brand="tln">
+                    <h4 class="brand-name">TLN <span style="font-size: 14px; color: #6C757D; font-weight: normal;">(uses TMG typography system)</span></h4>
+                    
+                    <div class="font-specimen-compact" style="margin-bottom: 16px;">
+                        <p class="font-name">Gotham - Headings & Brand</p>
+                        <p class="font-sample" style="font-family: 'Gotham', 'Montserrat', sans-serif; font-weight: 700;">The quick brown fox jumps over the lazy dog</p>
+                    </div>
+                    
+                    <div class="font-specimen-compact" style="margin-bottom: 16px;">
+                        <p class="font-name">Roboto - Body Copy</p>
+                        <p class="font-sample" style="font-family: 'Roboto', sans-serif;">The quick brown fox jumps over the lazy dog</p>
+                    </div>
+                    
+                    <div class="font-specimen-compact" style="margin-bottom: 16px;">
+                        <p class="font-name">Montserrat - Online/Web</p>
+                        <p class="font-sample" style="font-family: 'Montserrat', sans-serif;">The quick brown fox jumps over the lazy dog</p>
+                    </div>
+                    
+                    <div class="font-specimen-compact">
+                        <p class="font-name">Aptos - Presentations Only</p>
+                        <p class="font-sample" style="font-family: 'Aptos', 'Calibri', sans-serif;">The quick brown fox jumps over the lazy dog</p>
+                        <p class="font-use">Microsoft PowerPoint presentations (native to Microsoft Office)</p>
+                    </div>
+                    
+                    <div style="margin-top: 24px;">
+                        <a href="https://tlntv-my.sharepoint.com/:f:/g/personal/graphics_tlnmediagroup_com/IgCLkIggAEgsQb0wtCEiEfuKAcmDAtA0iRCKdp4h0zvlqcY?e=TA0ghr" class="btn interactive-btn" data-default="#E02419" data-hover="#BD180F" data-pressed="#991008" style="display: inline-block; text-decoration: none; background-color: #E02419; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s ease;" target="_blank">Download Fonts</a>
+                        <p style="margin-top: 12px; font-size: 14px; color: #6C757D; font-style: italic;">Note: Files should be copied to your computer. Never delete files from the original folder.</p>
+                    </div>
                 </div>
-                <div class="type-example">
-                    <h2>Heading 2</h2>
-                    <p class="type-specs">24px / 1.5rem | Bold | Line Height: 1.4</p>
-                    <p class="usage">Use for: Sub-sections, card titles</p>
+
+                <div style="margin-top: 48px; padding-top: 32px; border-top: 2px solid #DEE2E6;" data-brand="tln">
+                    <h4 style="font-size: 16px; font-weight: 600; margin-top: 0;">Typography for website</h4>
+                    
+                    <div style="margin-top: 24px;">
+                        <h5 style="font-size: 14px; font-weight: 600; margin-bottom: 16px;">Font Weight</h5>
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 16px; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                            <thead>
+                                <tr style="background-color: #F8F9FA;">
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Font</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Weight</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Value</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Used For</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #E9ECEF;">
+                                    <td style="padding: 16px; font-weight: 600;">Roboto</td>
+                                    <td style="padding: 16px; font-weight: 600;">Regular</td>
+                                    <td style="padding: 16px;">400</td>
+                                    <td style="padding: 16px;">body, card</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 16px; font-weight: 600;">Montserrat</td>
+                                    <td style="padding: 16px; font-weight: 600;">Bold</td>
+                                    <td style="padding: 16px;">700</td>
+                                    <td style="padding: 16px;">titles, buttons, dates, navbar</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #DEE2E6;">
+                        <h5 style="font-size: 14px; font-weight: 600; margin-bottom: 16px;">Font Color</h5>
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 16px; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                            <thead>
+                                <tr style="background-color: #F8F9FA;">
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Background</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Color</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Value</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Used For</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #E9ECEF;">
+                                    <td style="padding: 16px; font-weight: 600;" rowspan="2">Light backgrounds</td>
+                                    <td style="padding: 16px;">
+                                        <div style="width: 40px; height: 40px; background-color: #2F383D; border-radius: 4px; border: 1px solid #DEE2E6;"></div>
+                                    </td>
+                                    <td style="padding: 16px; font-family: monospace;">700 (#2F383D)</td>
+                                    <td style="padding: 16px;">titles and body copy</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #E9ECEF;">
+                                    <td style="padding: 16px;">
+                                        <div style="width: 40px; height: 40px; background-color: #566066; border-radius: 4px; border: 1px solid #DEE2E6;"></div>
+                                    </td>
+                                    <td style="padding: 16px; font-family: monospace;">600 (#566066)</td>
+                                    <td style="padding: 16px;">caption</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 16px; font-weight: 600;">Dark backgrounds</td>
+                                    <td style="padding: 16px;">
+                                        <div style="width: 40px; height: 40px; background-color: #f9f9fc; border-radius: 4px; border: 1px solid #DEE2E6;"></div>
+                                    </td>
+                                    <td style="padding: 16px; font-family: monospace;">100 (#f9f9fc)</td>
+                                    <td style="padding: 16px;">body copy</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-                <div class="type-example">
-                    <h3>Heading 3</h3>
-                    <p class="type-specs">20px / 1.25rem | Semibold | Line Height: 1.5</p>
-                    <p class="usage">Use for: Component headers, list titles</p>
+
+                <div class="guidelines-box" data-brand="tln">
+                    <h4>Universal Typography Rules</h4>
+                    <div class="grid-2">
+                        <div>
+                            <h5 style="background-color: #65C763; color: white; padding: 8px 12px; border-radius: 4px; margin-bottom: 12px;">✓ Correct: Title Case For:</h5>
+                            <ul>
+                                <li>Page titles and main headings</li>
+                                <li>Navigation menu items</li>
+                                <li>Button text (all buttons)</li>
+                                <li>Call-to-action labels</li>
+                                <li>Section headings</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 style="background-color: #BD180F; color: white; padding: 8px 12px; border-radius: 4px; margin-bottom: 12px;">✗ Incorrect: Never Use:</h5>
+                            <ul>
+                                <li>ALL CAPS for body text</li>
+                                <li>Title case for body copy, or sentences</li>
+                                <li>lowercase for buttons</li>
+                                <li>Sentence case for buttons</li>
+                                <li>Mixed cases inconsistently</li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
-                <div class="type-example">
-                    <p class="body-large">Body Large</p>
-                    <p class="type-specs">18px / 1.125rem | Regular | Line Height: 1.6</p>
-                    <p class="usage">Use for: Intro paragraphs, important content</p>
+
+                <div class="brand-showcase" data-brand="mediaset">
+                    <h4 class="brand-name">Mediaset <span style="font-size: 14px; color: #6C757D; font-weight: normal;">(uses TMG typography system)</span></h4>
+                    
+                    <div class="font-specimen-compact" style="margin-bottom: 16px;">
+                        <p class="font-name">Gotham - Headings & Brand</p>
+                        <p class="font-sample" style="font-family: 'Gotham', 'Montserrat', sans-serif; font-weight: 700;">The quick brown fox jumps over the lazy dog</p>
+                    </div>
+                    
+                    <div class="font-specimen-compact" style="margin-bottom: 16px;">
+                        <p class="font-name">Roboto - Body Copy</p>
+                        <p class="font-sample" style="font-family: 'Roboto', sans-serif;">The quick brown fox jumps over the lazy dog</p>
+                    </div>
+                    
+                    <div class="font-specimen-compact" style="margin-bottom: 16px;">
+                        <p class="font-name">Montserrat - Online/Web</p>
+                        <p class="font-sample" style="font-family: 'Montserrat', sans-serif;">The quick brown fox jumps over the lazy dog</p>
+                    </div>
+                    
+                    <div class="font-specimen-compact">
+                        <p class="font-name">Aptos - Presentations Only</p>
+                        <p class="font-sample" style="font-family: 'Aptos', 'Calibri', sans-serif;">The quick brown fox jumps over the lazy dog</p>
+                        <p class="font-use">Microsoft PowerPoint presentations (native to Microsoft Office)</p>
+                    </div>
+                    
+                    <div style="margin-top: 24px;">
+                        <a href="https://tlntv-my.sharepoint.com/:f:/g/personal/graphics_tlnmediagroup_com/IgCLkIggAEgsQb0wtCEiEfuKAcmDAtA0iRCKdp4h0zvlqcY?e=TA0ghr" class="btn interactive-btn" data-default="#E02419" data-hover="#BD180F" data-pressed="#991008" style="display: inline-block; text-decoration: none; background-color: #E02419; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s ease;" target="_blank">Download Fonts</a>
+                        <p style="margin-top: 12px; font-size: 14px; color: #6C757D; font-style: italic;">Note: Files should be copied to your computer. Never delete files from the original folder.</p>
+                    </div>
                 </div>
-                <div class="type-example">
-                    <p>Body Regular</p>
-                    <p class="type-specs">16px / 1rem | Regular | Line Height: 1.6</p>
-                    <p class="usage">Use for: Standard body text, descriptions</p>
+
+                <div style="margin-top: 48px; padding-top: 32px; border-top: 2px solid #DEE2E6;" data-brand="mediaset">
+                    <h4 style="font-size: 16px; font-weight: 600; margin-top: 0;">Typography for website</h4>
+                    
+                    <div style="margin-top: 24px;">
+                        <h5 style="font-size: 14px; font-weight: 600; margin-bottom: 16px;">Font Weight</h5>
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 16px; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                            <thead>
+                                <tr style="background-color: #F8F9FA;">
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Font</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Weight</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Value</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Used For</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #E9ECEF;">
+                                    <td style="padding: 16px; font-weight: 600;">Roboto</td>
+                                    <td style="padding: 16px; font-weight: 600;">Regular</td>
+                                    <td style="padding: 16px;">400</td>
+                                    <td style="padding: 16px;">body, card</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 16px; font-weight: 600;">Montserrat</td>
+                                    <td style="padding: 16px; font-weight: 600;">Bold</td>
+                                    <td style="padding: 16px;">700</td>
+                                    <td style="padding: 16px;">titles, buttons, dates, navbar</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #DEE2E6;">
+                        <h5 style="font-size: 14px; font-weight: 600; margin-bottom: 16px;">Font Color</h5>
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 16px; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                            <thead>
+                                <tr style="background-color: #F8F9FA;">
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Background</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Color</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Value</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Used For</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #E9ECEF;">
+                                    <td style="padding: 16px; font-weight: 600;" rowspan="2">Light backgrounds</td>
+                                    <td style="padding: 16px;">
+                                        <div style="width: 40px; height: 40px; background-color: #2F383D; border-radius: 4px; border: 1px solid #DEE2E6;"></div>
+                                    </td>
+                                    <td style="padding: 16px; font-family: monospace;">700 (#2F383D)</td>
+                                    <td style="padding: 16px;">titles and body copy</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #E9ECEF;">
+                                    <td style="padding: 16px;">
+                                        <div style="width: 40px; height: 40px; background-color: #566066; border-radius: 4px; border: 1px solid #DEE2E6;"></div>
+                                    </td>
+                                    <td style="padding: 16px; font-family: monospace;">600 (#566066)</td>
+                                    <td style="padding: 16px;">caption</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 16px; font-weight: 600;">Dark backgrounds</td>
+                                    <td style="padding: 16px;">
+                                        <div style="width: 40px; height: 40px; background-color: #f9f9fc; border-radius: 4px; border: 1px solid #DEE2E6;"></div>
+                                    </td>
+                                    <td style="padding: 16px; font-family: monospace;">100 (#f9f9fc)</td>
+                                    <td style="padding: 16px;">body copy</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-                <div class="type-example">
-                    <p class="body-small">Body Small</p>
-                    <p class="type-specs">14px / 0.875rem | Regular | Line Height: 1.5</p>
-                    <p class="usage">Use for: Captions, metadata, labels</p>
+
+                <div class="guidelines-box" data-brand="mediaset">
+                    <h4>Universal Typography Rules</h4>
+                    <div class="grid-2">
+                        <div>
+                            <h5 style="background-color: #65C763; color: white; padding: 8px 12px; border-radius: 4px; margin-bottom: 12px;">✓ Correct: Title Case For:</h5>
+                            <ul>
+                                <li>Page titles and main headings</li>
+                                <li>Navigation menu items</li>
+                                <li>Button text (all buttons)</li>
+                                <li>Call-to-action labels</li>
+                                <li>Section headings</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 style="background-color: #BD180F; color: white; padding: 8px 12px; border-radius: 4px; margin-bottom: 12px;">✗ Incorrect: Never Use:</h5>
+                            <ul>
+                                <li>ALL CAPS for body text</li>
+                                <li>Title case for body copy, or sentences</li>
+                                <li>lowercase for buttons</li>
+                                <li>Sentence case for buttons</li>
+                                <li>Mixed cases inconsistently</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 48px; padding-top: 32px; border-top: 2px solid #DEE2E6;" data-brand="tmg">
+                    <h4 style="font-size: 16px; font-weight: 600; margin-top: 0;">Typography for website</h4>
+                    
+                    <div style="margin-top: 24px;">
+                        <h5 style="font-size: 14px; font-weight: 600; margin-bottom: 16px;">Font Weight</h5>
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 16px; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                            <thead>
+                                <tr style="background-color: #F8F9FA;">
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Font</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Weight</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Value</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Used For</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #E9ECEF;">
+                                    <td style="padding: 16px; font-weight: 600;">Roboto</td>
+                                    <td style="padding: 16px; font-weight: 600;">Regular</td>
+                                    <td style="padding: 16px;">400</td>
+                                    <td style="padding: 16px;">body, card</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 16px; font-weight: 600;">Montserrat</td>
+                                    <td style="padding: 16px; font-weight: 600;">Bold</td>
+                                    <td style="padding: 16px;">700</td>
+                                    <td style="padding: 16px;">titles, buttons, dates, navbar</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #DEE2E6;">
+                        <h5 style="font-size: 14px; font-weight: 600; margin-bottom: 16px;">Font Color</h5>
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 16px; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                            <thead>
+                                <tr style="background-color: #F8F9FA;">
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Background</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Color</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Value</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Used For</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #E9ECEF;">
+                                    <td style="padding: 16px; font-weight: 600;" rowspan="2">Light backgrounds</td>
+                                    <td style="padding: 16px;">
+                                        <div style="width: 40px; height: 40px; background-color: #2F383D; border-radius: 4px; border: 1px solid #DEE2E6;"></div>
+                                    </td>
+                                    <td style="padding: 16px; font-family: monospace;">700 (#2F383D)</td>
+                                    <td style="padding: 16px;">titles and body copy</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #E9ECEF;">
+                                    <td style="padding: 16px;">
+                                        <div style="width: 40px; height: 40px; background-color: #566066; border-radius: 4px; border: 1px solid #DEE2E6;"></div>
+                                    </td>
+                                    <td style="padding: 16px; font-family: monospace;">600 (#566066)</td>
+                                    <td style="padding: 16px;">caption</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 16px; font-weight: 600;">Dark backgrounds</td>
+                                    <td style="padding: 16px;">
+                                        <div style="width: 40px; height: 40px; background-color: #f9f9fc; border-radius: 4px; border: 1px solid #DEE2E6;"></div>
+                                    </td>
+                                    <td style="padding: 16px; font-family: monospace;">100 (#f9f9fc)</td>
+                                    <td style="padding: 16px;">body copy</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="guidelines-box" data-brand="tmg">
+                    <h4>Universal Typography Rules</h4>
+                    <div class="grid-2">
+                        <div>
+                            <h5 style="background-color: #65C763; color: white; padding: 8px 12px; border-radius: 4px; margin-bottom: 12px;">✓ Correct: Title Case For:</h5>
+                            <ul>
+                                <li>Page titles and main headings</li>
+                                <li>Navigation menu items</li>
+                                <li>Button text (all buttons)</li>
+                                <li>Call-to-action labels</li>
+                                <li>Section headings</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 style="background-color: #BD180F; color: white; padding: 8px 12px; border-radius: 4px; margin-bottom: 12px;">✗ Incorrect: Never Use:</h5>
+                            <ul>
+                                <li>ALL CAPS for body text</li>
+                                <li>Title case for body copy, or sentences</li>
+                                <li>lowercase for buttons</li>
+                                <li>Sentence case for buttons</li>
+                                <li>Mixed cases inconsistently</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="brand-showcase" data-brand="univision">
+                    <h4 class="brand-name">Univision <span style="font-size: 14px; color: #6C757D; font-weight: normal;">(uses TMG typography system)</span></h4>
+                    
+                    <div class="font-specimen-compact" style="margin-bottom: 16px;">
+                        <p class="font-name">Gotham - Headings & Brand</p>
+                        <p class="font-sample" style="font-family: 'Gotham', 'Montserrat', sans-serif; font-weight: 700;">The quick brown fox jumps over the lazy dog</p>
+                    </div>
+                    
+                    <div class="font-specimen-compact" style="margin-bottom: 16px;">
+                        <p class="font-name">Roboto - Body Copy</p>
+                        <p class="font-sample" style="font-family: 'Roboto', sans-serif;">The quick brown fox jumps over the lazy dog</p>
+                    </div>
+                    
+                    <div class="font-specimen-compact" style="margin-bottom: 16px;">
+                        <p class="font-name">Montserrat - Online/Web</p>
+                        <p class="font-sample" style="font-family: 'Montserrat', sans-serif;">The quick brown fox jumps over the lazy dog</p>
+                    </div>
+                    
+                    <div class="font-specimen-compact">
+                        <p class="font-name">Aptos - Presentations Only</p>
+                        <p class="font-sample" style="font-family: 'Aptos', 'Calibri', sans-serif;">The quick brown fox jumps over the lazy dog</p>
+                        <p class="font-use">Microsoft PowerPoint presentations (native to Microsoft Office)</p>
+                    </div>
+                    
+                    <div style="margin-top: 24px;">
+                        <a href="https://tlntv-my.sharepoint.com/:f:/g/personal/graphics_tlnmediagroup_com/IgCLkIggAEgsQb0wtCEiEfuKAcmDAtA0iRCKdp4h0zvlqcY?e=TA0ghr" class="btn interactive-btn" data-default="#E02419" data-hover="#BD180F" data-pressed="#991008" style="display: inline-block; text-decoration: none; background-color: #E02419; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s ease;" target="_blank">Download Fonts</a>
+                        <p style="margin-top: 12px; font-size: 14px; color: #6C757D; font-style: italic;">Note: Files should be copied to your computer. Never delete files from the original folder.</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 48px; padding-top: 32px; border-top: 2px solid #DEE2E6;" data-brand="univision">
+                    <h4 style="font-size: 16px; font-weight: 600; margin-top: 0;">Typography for website</h4>
+                    
+                    <div style="margin-top: 24px;">
+                        <h5 style="font-size: 14px; font-weight: 600; margin-bottom: 16px;">Font Weight</h5>
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 16px; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                            <thead>
+                                <tr style="background-color: #F8F9FA;">
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Font</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Weight</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Value</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Used For</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #E9ECEF;">
+                                    <td style="padding: 16px; font-weight: 600;">Roboto</td>
+                                    <td style="padding: 16px; font-weight: 600;">Regular</td>
+                                    <td style="padding: 16px;">400</td>
+                                    <td style="padding: 16px;">body, card</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 16px; font-weight: 600;">Montserrat</td>
+                                    <td style="padding: 16px; font-weight: 600;">Bold</td>
+                                    <td style="padding: 16px;">700</td>
+                                    <td style="padding: 16px;">titles, buttons, dates, navbar</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #DEE2E6;">
+                        <h5 style="font-size: 14px; font-weight: 600; margin-bottom: 16px;">Font Color</h5>
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 16px; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                            <thead>
+                                <tr style="background-color: #F8F9FA;">
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Background</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Color</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Value</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Used For</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #E9ECEF;">
+                                    <td style="padding: 16px; font-weight: 600;" rowspan="2">Light backgrounds</td>
+                                    <td style="padding: 16px;">
+                                        <div style="width: 40px; height: 40px; background-color: #2F383D; border-radius: 4px; border: 1px solid #DEE2E6;"></div>
+                                    </td>
+                                    <td style="padding: 16px; font-family: monospace;">700 (#2F383D)</td>
+                                    <td style="padding: 16px;">titles and body copy</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #E9ECEF;">
+                                    <td style="padding: 16px;">
+                                        <div style="width: 40px; height: 40px; background-color: #566066; border-radius: 4px; border: 1px solid #DEE2E6;"></div>
+                                    </td>
+                                    <td style="padding: 16px; font-family: monospace;">600 (#566066)</td>
+                                    <td style="padding: 16px;">caption</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 16px; font-weight: 600;">Dark backgrounds</td>
+                                    <td style="padding: 16px;">
+                                        <div style="width: 40px; height: 40px; background-color: #f9f9fc; border-radius: 4px; border: 1px solid #DEE2E6;"></div>
+                                    </td>
+                                    <td style="padding: 16px; font-family: monospace;">100 (#f9f9fc)</td>
+                                    <td style="padding: 16px;">body copy</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="guidelines-box" data-brand="univision">
+                    <h4>Universal Typography Rules</h4>
+                    <div class="grid-2">
+                        <div>
+                            <h5 style="background-color: #65C763; color: white; padding: 8px 12px; border-radius: 4px; margin-bottom: 12px;">✓ Correct: Title Case For:</h5>
+                            <ul>
+                                <li>Page titles and main headings</li>
+                                <li>Navigation menu items</li>
+                                <li>Button text (all buttons)</li>
+                                <li>Call-to-action labels</li>
+                                <li>Section headings</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 style="background-color: #BD180F; color: white; padding: 8px 12px; border-radius: 4px; margin-bottom: 12px;">✗ Incorrect: Never Use:</h5>
+                            <ul>
+                                <li>ALL CAPS for body text</li>
+                                <li>Title case for body copy, or sentences</li>
+                                <li>lowercase for buttons</li>
+                                <li>Sentence case for buttons</li>
+                                <li>Mixed cases inconsistently</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="brand-showcase" data-brand="salsa">
+                    <h4 class="brand-name">Salsa Typography System</h4>
+                    
+                    <div class="font-specimen-compact" style="margin-bottom: 16px;">
+                        <p class="font-name">Lemon Milk - Headings & Brand</p>
+                        <p class="font-sample" style="font-family: 'Lemon Milk', sans-serif; font-weight: 700;">The quick brown fox jumps over the lazy dog</p>
+                        <p class="font-use">Main brand font for headings, titles, and brand materials</p>
+                    </div>
+                    
+                    <div class="font-specimen-compact" style="margin-bottom: 16px;">
+                        <p class="font-name">Sofia Pro - Body Copy</p>
+                        <p class="font-sample" style="font-family: 'Sofia Pro', sans-serif;">The quick brown fox jumps over the lazy dog</p>
+                        <p class="font-use">Body text, paragraphs, general content</p>
+                    </div>
+                    
+                    <div class="font-specimen-compact">
+                        <p class="font-name">Aptos - Presentations Only</p>
+                        <p class="font-sample" style="font-family: 'Aptos', 'Calibri', sans-serif;">The quick brown fox jumps over the lazy dog</p>
+                        <p class="font-use">Microsoft PowerPoint presentations (native to Microsoft Office)</p>
+                    </div>
+                    
+                    <div style="margin-top: 24px;">
+                        <a href="https://tlntv-my.sharepoint.com/:f:/g/personal/graphics_tlnmediagroup_com/IgA2qzOJyhUqR54XPklSEOyJARx5A5GL3szEPSCk2t5US6Y?e=42aiHx" class="btn interactive-btn" data-default="#E02419" data-hover="#BD180F" data-pressed="#991008" style="display: inline-block; text-decoration: none; background-color: #E02419; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s ease;" target="_blank">Download Fonts</a>
+                        <p style="margin-top: 12px; font-size: 14px; color: #6C757D; font-style: italic;">Note: Files should be copied to your computer. Never delete files from the original folder.</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 48px; padding-top: 32px; border-top: 2px solid #DEE2E6;" data-brand="salsa">
+                    <h4 style="font-size: 16px; font-weight: 600; margin-top: 0;">Typography for website</h4>
+                    
+                    <div style="margin-top: 24px;">
+                        <h5 style="font-size: 14px; font-weight: 600; margin-bottom: 16px;">Font Weight</h5>
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 16px; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                            <thead>
+                                <tr style="background-color: #F8F9FA;">
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Font</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Weight</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Value</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Used For</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #E9ECEF;">
+                                    <td style="padding: 16px; font-weight: 600;">Sofia Pro</td>
+                                    <td style="padding: 16px; font-weight: 600;">Regular</td>
+                                    <td style="padding: 16px;">400</td>
+                                    <td style="padding: 16px;">body, card</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 16px; font-weight: 600;">Lemon Milk</td>
+                                    <td style="padding: 16px; font-weight: 600;">Bold</td>
+                                    <td style="padding: 16px;">700</td>
+                                    <td style="padding: 16px;">titles, buttons, dates, navbar</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #DEE2E6;">
+                        <h5 style="font-size: 14px; font-weight: 600; margin-bottom: 16px;">Font Color</h5>
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 16px; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                            <thead>
+                                <tr style="background-color: #F8F9FA;">
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Background</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Color</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Value</th>
+                                    <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Used For</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #E9ECEF;">
+                                    <td style="padding: 16px; font-weight: 600;">Light backgrounds</td>
+                                    <td style="padding: 16px;">
+                                        <div style="width: 40px; height: 40px; background-color: #2A0073; border-radius: 4px; border: 1px solid #DEE2E6;"></div>
+                                    </td>
+                                    <td style="padding: 16px; font-family: monospace;">800 (#2A0073)</td>
+                                    <td style="padding: 16px;">titles and body copy</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 16px; font-weight: 600;">Dark backgrounds</td>
+                                    <td style="padding: 16px;">
+                                        <div style="width: 40px; height: 40px; background-color: #FFFFFF; border-radius: 4px; border: 1px solid #DEE2E6;"></div>
+                                    </td>
+                                    <td style="padding: 16px; font-family: monospace;">White (#FFFFFF)</td>
+                                    <td style="padding: 16px;">body copy</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="guidelines-box" data-brand="salsa">
+                    <h4>Universal Typography Rules</h4>
+                    <div class="grid-2">
+                        <div>
+                            <h5 style="background-color: #65C763; color: white; padding: 8px 12px; border-radius: 4px; margin-bottom: 12px;">✓ Correct: Title Case For:</h5>
+                            <ul>
+                                <li>Page titles and main headings</li>
+                                <li>Navigation menu items</li>
+                                <li>Button text (all buttons)</li>
+                                <li>Call-to-action labels</li>
+                                <li>Section headings</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 style="background-color: #BD180F; color: white; padding: 8px 12px; border-radius: 4px; margin-bottom: 12px;">✗ Incorrect: Never Use:</h5>
+                            <ul>
+                                <li>ALL CAPS for body text</li>
+                                <li>Title case for body copy, or sentences</li>
+                                <li>lowercase for buttons</li>
+                                <li>Sentence case for buttons</li>
+                                <li>Mixed cases inconsistently</li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="guidelines-box">
-                <h4>Capitalization Rules</h4>
-                <div class="grid-2">
-                    <div>
-                        <h5>âœ“ Use Title Case For:</h5>
-                        <ul>
-                            <li>Page titles and main headings</li>
-                            <li>Navigation menu items</li>
-                            <li>Card titles</li>
-                            <li>Section headers</li>
+            <div id="logos" class="subsection" style="background-color: #F8F9FA; padding: 32px; border-radius: 8px; margin-bottom: 48px;">
+                <h3 style="font-size: 22px; margin-top: 0;">Logo</h3>
+                
+                <h4 style="font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 16px;">Usage</h4>
+                <p style="margin-bottom: 24px;">This section explains how to correctly use our logos and which version to choose depending on where they'll be applied (digital, print, video, etc.). Following these rules ensures brand consistency and avoids technical issues such as low resolution, wrong colors, or incorrect scaling.</p>
+                
+                <hr style="border: none; border-top: 1px solid #DEE2E6; margin: 32px 0;">
+                
+                <h4 style="font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 16px;">Digital vs Print Logos</h4>
+                <p style="margin-bottom: 16px;">Always download files from the correct folder based on your final use.</p>
+                
+                <div class="grid-2" style="margin-top: 24px; align-items: stretch;">
+                    <div style="background-color: white; padding: 20px; border-radius: 8px; border: 1px solid #DEE2E6; display: flex; flex-direction: column;">
+                        <h5 style="font-size: 16px; font-weight: 600; margin-top: 0; margin-bottom: 12px;">Digital Logos</h5>
+                        <p style="margin-bottom: 12px; font-weight: 600;">Use these for:</p>
+                        <ul style="margin-left: 24px; margin-bottom: 16px;">
+                            <li style="margin-bottom: 4px;">Social media</li>
+                            <li style="margin-bottom: 4px;">Websites</li>
+                            <li style="margin-bottom: 4px;">Email signatures</li>
+                            <li style="margin-bottom: 4px;">Presentations</li>
+                            <li style="margin-bottom: 4px;">TV and digital screens</li>
                         </ul>
-                        <p class="example">Example: "Getting Started With Our Platform"</p>
-                    </div>
-                    <div>
-                        <h5>âœ“ Use Sentence case for:</h5>
-                        <ul>
-                            <li>Button labels (see Button section)</li>
-                            <li>Form labels and placeholders</li>
-                            <li>Body text and descriptions</li>
-                            <li>Tooltips and help text</li>
+                        <p style="margin-bottom: 8px; font-weight: 600;">Formats:</p>
+                        <ul style="margin-left: 24px; margin-bottom: 16px;">
+                            <li style="margin-bottom: 4px;">PNG</li>
+                            <li style="margin-bottom: 4px;">SVG</li>
+                            <li style="margin-bottom: 4px;">JPG</li>
                         </ul>
-                        <p class="example">Example: "Save changes"</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Spacing -->
-        <section id="spacing" class="section">
-            <h2>Spacing</h2>
-            <p>Consistent spacing creates rhythm and improves visual hierarchy.</p>
-
-            <h3>Spacing Scale</h3>
-            <div class="spacing-scale">
-                <div class="spacing-item">
-                    <div class="spacing-visual" style="width: 4px;"></div>
-                    <div class="spacing-info">
-                        <h4>4px / 0.25rem</h4>
-                        <p>Use for: Tight spacing between related elements</p>
-                    </div>
-                </div>
-                <div class="spacing-item">
-                    <div class="spacing-visual" style="width: 8px;"></div>
-                    <div class="spacing-info">
-                        <h4>8px / 0.5rem</h4>
-                        <p>Use for: Small gaps, compact layouts</p>
-                    </div>
-                </div>
-                <div class="spacing-item">
-                    <div class="spacing-visual" style="width: 16px;"></div>
-                    <div class="spacing-info">
-                        <h4>16px / 1rem</h4>
-                        <p>Use for: Standard component padding</p>
-                    </div>
-                </div>
-                <div class="spacing-item">
-                    <div class="spacing-visual" style="width: 24px;"></div>
-                    <div class="spacing-info">
-                        <h4>24px / 1.5rem</h4>
-                        <p>Use for: Medium gaps between sections</p>
-                    </div>
-                </div>
-                <div class="spacing-item">
-                    <div class="spacing-visual" style="width: 32px;"></div>
-                    <div class="spacing-info">
-                        <h4>32px / 2rem</h4>
-                        <p>Use for: Large section spacing</p>
-                    </div>
-                </div>
-                <div class="spacing-item">
-                    <div class="spacing-visual" style="width: 48px;"></div>
-                    <div class="spacing-info">
-                        <h4>48px / 3rem</h4>
-                        <p>Use for: Major section breaks</p>
-                    </div>
-                </div>
-                <div class="spacing-item">
-                    <div class="spacing-visual" style="width: 64px;"></div>
-                    <div class="spacing-info">
-                        <h4>64px / 4rem</h4>
-                        <p>Use for: Page sections, hero spacing</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="guidelines-box">
-                <h4>Spacing Principles</h4>
-                <ul>
-                    <li><strong>Consistency:</strong> Always use values from the spacing scale</li>
-                    <li><strong>Proximity:</strong> Related elements should be closer together</li>
-                    <li><strong>Breathing Room:</strong> Give important elements more space</li>
-                    <li><strong>Vertical Rhythm:</strong> Maintain consistent spacing between sections</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Iconography -->
-        <section id="iconography" class="section">
-            <h2>Iconography</h2>
-            <p>Icons should be simple, recognizable, and consistent in style.</p>
-
-            <div class="guidelines-box">
-                <h4>Icon Guidelines</h4>
-                <ul>
-                    <li><strong>Style:</strong> Use outline style icons with 2px stroke weight</li>
-                    <li><strong>Size:</strong> 16px, 20px, 24px, or 32px (always use even numbers)</li>
-                    <li><strong>Grid:</strong> Design icons on a 24Ã—24 pixel grid</li>
-                    <li><strong>Color:</strong> Match text color or use primary blue for interactive icons</li>
-                    <li><strong>Spacing:</strong> Maintain 8px minimum spacing around icons</li>
-                </ul>
-            </div>
-
-            <div class="info-box">
-                <h3>Recommended Icon Libraries</h3>
-                <ul>
-                    <li><strong>Heroicons:</strong> Free, MIT licensed, matches our outlined style</li>
-                    <li><strong>Feather Icons:</strong> Simple, consistent, open source</li>
-                    <li><strong>Lucide:</strong> Modern fork of Feather with more icons</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Buttons -->
-        <section id="buttons" class="section">
-            <h2>Buttons</h2>
-            <p>Buttons are the primary way users take action. Consistency in button styling and labeling is critical.</p>
-
-            <h3>Button Variants</h3>
-            
-            <div class="component-showcase">
-                <h4>Primary Buttons</h4>
-                <p class="component-description">Use for the main action on a page. There should typically be only one primary button visible at a time.</p>
-                <div class="button-group">
-                    <button class="btn btn-primary">Save changes</button>
-                    <button class="btn btn-primary" disabled>Save changes</button>
-                </div>
-                <div class="code-block">
-                    <pre>
-/* Styles */
-padding: 12px 24px;
-background: #0066CC;
-color: #FFFFFF;
-border-radius: 6px;
-font-size: 16px;
-font-weight: 600;
-
-/* Text: Sentence case */
-</pre>
-                </div>
-            </div>
-
-            <div class="component-showcase">
-                <h4>Secondary Buttons</h4>
-                <p class="component-description">Use for secondary actions or when multiple actions are present.</p>
-                <div class="button-group">
-                    <button class="btn btn-secondary">Cancel</button>
-                    <button class="btn btn-secondary" disabled>Cancel</button>
-                </div>
-                <div class="code-block">
-                    <pre>
-/* Styles */
-padding: 12px 24px;
-background: transparent;
-color: #0066CC;
-border: 2px solid #0066CC;
-border-radius: 6px;
-font-size: 16px;
-font-weight: 600;
-</pre>
-                </div>
-            </div>
-
-            <div class="component-showcase">
-                <h4>Tertiary Buttons</h4>
-                <p class="component-description">Use for less important actions or in tight spaces.</p>
-                <div class="button-group">
-                    <button class="btn btn-tertiary">Learn more</button>
-                    <button class="btn btn-tertiary" disabled>Learn more</button>
-                </div>
-                <div class="code-block">
-                    <pre>
-/* Styles */
-padding: 12px 24px;
-background: transparent;
-color: #0066CC;
-border: none;
-font-size: 16px;
-font-weight: 600;
-</pre>
-                </div>
-            </div>
-
-            <div class="component-showcase">
-                <h4>Destructive Buttons</h4>
-                <p class="component-description">Use for destructive actions like delete or remove.</p>
-                <div class="button-group">
-                    <button class="btn btn-danger">Delete account</button>
-                    <button class="btn btn-danger" disabled>Delete account</button>
-                </div>
-            </div>
-
-            <h3>Button Sizes</h3>
-            <div class="component-showcase">
-                <div class="button-group">
-                    <button class="btn btn-primary btn-large">Large button</button>
-                    <button class="btn btn-primary">Default button</button>
-                    <button class="btn btn-primary btn-small">Small button</button>
-                </div>
-                <ul class="size-specs">
-                    <li><strong>Large:</strong> 16px padding top/bottom, 32px left/right, 18px font size</li>
-                    <li><strong>Default:</strong> 12px padding top/bottom, 24px left/right, 16px font size</li>
-                    <li><strong>Small:</strong> 8px padding top/bottom, 16px left/right, 14px font size</li>
-                </ul>
-            </div>
-
-            <div class="guidelines-box critical">
-                <h4>âš ï¸ CRITICAL: Button Text Capitalization Rules</h4>
-                <div class="grid-2">
-                    <div class="do-dont">
-                        <h5 class="do">âœ“ DO: Use Sentence case</h5>
-                        <ul>
-                            <li>"Save changes"</li>
-                            <li>"Create new project"</li>
-                            <li>"Add to cart"</li>
-                            <li>"Learn more"</li>
-                            <li>"Sign in"</li>
+                        <p style="margin-bottom: 8px; font-weight: 600;">Characteristics:</p>
+                        <ul style="margin-left: 24px; margin-bottom: 24px;">
+                            <li style="margin-bottom: 4px;">Optimized for screens</li>
+                            <li style="margin-bottom: 4px;">Lighter file size</li>
+                            <li style="margin-bottom: 4px;">RGB color mode</li>
                         </ul>
-                        <p><strong>Rule:</strong> Only capitalize the first word and proper nouns</p>
+                        
+                        <p style="margin-top: 12px; font-size: 14px; color: #6C757D; font-style: italic;">Note: Files should be copied to your computer. Never delete files from the original folder.</p>
                     </div>
-                    <div class="do-dont">
-                        <h5 class="dont">âœ— DON'T: Use Title Case or ALL CAPS</h5>
-                        <ul>
-                            <li><del>"Save Changes"</del></li>
-                            <li><del>"Create New Project"</del></li>
-                            <li><del>"ADD TO CART"</del></li>
-                            <li><del>"LEARN MORE"</del></li>
-                            <li><del>"Sign In"</del></li>
+                    
+                    <div style="background-color: white; padding: 20px; border-radius: 8px; border: 1px solid #DEE2E6; display: flex; flex-direction: column;">
+                        <h5 style="font-size: 16px; font-weight: 600; margin-top: 0; margin-bottom: 12px;">Print Logos</h5>
+                        <p style="margin-bottom: 12px; font-weight: 600;">Use these for:</p>
+                        <ul style="margin-left: 24px; margin-bottom: 16px;">
+                            <li style="margin-bottom: 4px;">Posters & flyers</li>
+                            <li style="margin-bottom: 4px;">Banners & signage</li>
+                            <li style="margin-bottom: 4px;">Stickers & merchandise</li>
+                            <li style="margin-bottom: 4px;">Large-format prints</li>
                         </ul>
-                        <p><strong>Why:</strong> Title case and ALL CAPS reduce readability and appear outdated</p>
+                        <p style="margin-bottom: 8px; font-weight: 600;">Formats:</p>
+                        <ul style="margin-left: 24px; margin-bottom: 16px;">
+                            <li style="margin-bottom: 4px;">PDF</li>
+                            <li style="margin-bottom: 4px;">AI</li>
+                            <li style="margin-bottom: 4px;">EPS</li>
+                        </ul>
+                        <p style="margin-bottom: 8px; font-weight: 600;">Characteristics:</p>
+                        <ul style="margin-left: 24px; margin-bottom: 24px;">
+                            <li style="margin-bottom: 4px;">High resolution</li>
+                            <li style="margin-bottom: 4px;">CMYK or spot colors</li>
+                            <li style="margin-bottom: 4px;">Scalable without quality loss</li>
+                        </ul>
+                        
+                        <p style="margin-top: 12px; font-size: 14px; color: #6C757D; font-style: italic;">Note: Files should be copied to your computer. Never delete files from the original folder.</p>
                     </div>
-                </div>
-            </div>
-
-            <div class="guidelines-box">
-                <h4>Button Best Practices</h4>
-                <ul>
-                    <li><strong>Clear Labels:</strong> Use action verbs that clearly describe what happens (e.g., "Save changes" not just "Submit")</li>
-                    <li><strong>Consistent Placement:</strong> Primary actions go on the right, secondary on the left</li>
-                    <li><strong>Loading States:</strong> Show a spinner and disable during async operations</li>
-                    <li><strong>Minimum Touch Target:</strong> 44Ã—44 pixels minimum for mobile</li>
-                    <li><strong>Icon Placement:</strong> Icons go to the left of text, with 8px spacing</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Forms -->
-        <section id="forms" class="section">
-            <h2>Forms</h2>
-            <p>Forms should be clear, accessible, and easy to complete.</p>
-
-            <div class="component-showcase">
-                <h4>Input Fields</h4>
-                <div class="form-example">
-                    <label for="example-input" class="form-label">Email address</label>
-                    <input type="email" id="example-input" class="form-input" placeholder="your.email@example.com">
-                    <p class="form-help">We'll never share your email with anyone else.</p>
                 </div>
                 
-                <div class="form-example">
-                    <label for="example-input-error" class="form-label">Password</label>
-                    <input type="password" id="example-input-error" class="form-input error" placeholder="Enter password">
-                    <p class="form-error">Password must be at least 8 characters long.</p>
+                <div style="margin-top: 32px; text-align: center;">
+                    <!-- TMG Logos Button -->
+                    <a href="#" class="btn interactive-btn" data-default="#E02419" data-hover="#BD180F" data-pressed="#991008" data-brand="tmg" style="display: inline-block; text-decoration: none; background-color: #E02419; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s ease; margin: 0 8px;" target="_blank">Access TMG Logos</a>
+                    
+                    <!-- TLN Logos Button -->
+                    <a href="https://tlntv-my.sharepoint.com/:f:/g/personal/graphics_tlnmediagroup_com/IgAh723l3yFARI6_Bydo3imfATrbKms0UUWfsjWo4xHD5mA?e=dcK0e9" class="btn interactive-btn" data-default="#E02419" data-hover="#BD180F" data-pressed="#991008" data-brand="tln" style="display: inline-block; text-decoration: none; background-color: #E02419; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s ease; margin: 0 8px;" target="_blank">Access TLN Logos</a>
+                    
+                    <!-- Mediaset Logos Button -->
+                    <a href="#" class="btn interactive-btn" data-default="#E02419" data-hover="#BD180F" data-pressed="#991008" data-brand="mediaset" style="display: inline-block; text-decoration: none; background-color: #E02419; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s ease; margin: 0 8px;" target="_blank">Access Mediaset Logos</a>
+                    
+                    <!-- Univision Logos Button -->
+                    <a href="#" class="btn interactive-btn" data-default="#E02419" data-hover="#BD180F" data-pressed="#991008" data-brand="univision" style="display: inline-block; text-decoration: none; background-color: #E02419; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s ease; margin: 0 8px;" target="_blank">Access Univision Logos</a>
+                    
+                    <!-- Salsa Logos Button -->
+                    <a href="https://tlntv-my.sharepoint.com/:f:/g/personal/graphics_tlnmediagroup_com/IgCr-M8MmSKERa2g9bhBClAcAXIsAqBb8mDYcGsPg1ja7tk?e=dT28uL" class="btn interactive-btn" data-default="#E02419" data-hover="#BD180F" data-pressed="#991008" data-brand="salsa" style="display: inline-block; text-decoration: none; background-color: #E02419; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s ease; margin: 0 8px;" target="_blank">Access Salsa Logos</a>
                 </div>
-            </div>
-
-            <div class="guidelines-box">
-                <h4>Form Best Practices</h4>
-                <ul>
-                    <li><strong>Labels:</strong> Always visible, positioned above the input, sentence case</li>
-                    <li><strong>Placeholders:</strong> Use for examples, not required instructions</li>
-                    <li><strong>Help Text:</strong> Provide guidance below the input when needed</li>
-                    <li><strong>Error Messages:</strong> Specific, actionable, and friendly</li>
-                    <li><strong>Required Fields:</strong> Mark with an asterisk (*) in the label</li>
-                    <li><strong>Validation:</strong> Validate on blur, not keystroke (except for passwords)</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Cards -->
-        <section id="cards" class="section">
-            <h2>Cards</h2>
-            <p>Cards contain content and actions about a single subject.</p>
-
-            <div class="component-showcase">
-                <div class="card-example">
-                    <div class="card">
-                        <h3>Card Title</h3>
-                        <p>This is a standard card with a title, body text, and an action button. Cards help organize content into digestible chunks.</p>
-                        <button class="btn btn-primary">Take action</button>
+                
+                <hr style="border: none; border-top: 1px solid #DEE2E6; margin: 32px 0;">
+                
+                <h4 style="font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 16px;">General Logo Rules</h4>
+                
+                <div class="grid-2" style="margin-top: 16px;">
+                    <div style="background-color: #D4EDDA; border-left: 4px solid #65C763; padding: 16px; border-radius: 4px;">
+                        <h5 style="font-size: 16px; font-weight: 600; margin-top: 0; margin-bottom: 12px; color: #155724;">✅ Always Do</h5>
+                        <ul style="margin-left: 24px; margin-bottom: 0;">
+                            <li style="margin-bottom: 4px;">Use only <strong>approved logos from the official folder</strong></li>
+                            <li style="margin-bottom: 4px;">Keep the logo <strong>proportional</strong></li>
+                            <li style="margin-bottom: 4px;">Use the correct version for <strong>digital or print</strong></li>
+                            <li style="margin-bottom: 4px;">Maintain proper <strong>clear space</strong> around the logo</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background-color: #F8D7DA; border-left: 4px solid #BD180F; padding: 16px; border-radius: 4px;">
+                        <h5 style="font-size: 16px; font-weight: 600; margin-top: 0; margin-bottom: 12px; color: #721C24;">❌ Never Do</h5>
+                        <ul style="margin-left: 24px; margin-bottom: 0;">
+                            <li style="margin-bottom: 4px;">Stretch or squeeze the logo</li>
+                            <li style="margin-bottom: 4px;">Change the logo colors</li>
+                            <li style="margin-bottom: 4px;">Add shadows, outlines, or effects</li>
+                            <li style="margin-bottom: 4px;">Place the logo on low-contrast backgrounds</li>
+                            <li style="margin-bottom: 4px;">Rebuild or redraw the logo manually</li>
+                        </ul>
                     </div>
                 </div>
-                <div class="code-block">
-                    <pre>
-/* Styles */
-background: #FFFFFF;
-border: 1px solid #DEE2E6;
-border-radius: 8px;
-padding: 24px;
-box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-</pre>
+                
+                <hr style="border: none; border-top: 1px solid #DEE2E6; margin: 32px 0;">
+                
+                <h4 style="font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 16px;">Not Sure Which Logo to Use?</h4>
+                <div style="background-color: #FFF3CD; border-left: 4px solid #FFC107; padding: 16px; margin-bottom: 24px; border-radius: 4px;">
+                    <p style="margin: 0; font-style: italic;">If you're unsure which version is correct for your use:</p>
+                    <p style="margin: 8px 0 0 0; font-weight: 600;">Please contact the Design Team before applying the logo.</p>
+                    <p style="margin: 8px 0 0 0;">This helps avoid last-minute corrections and reprints.</p>
                 </div>
+                
             </div>
 
-            <div class="guidelines-box">
-                <h4>Card Guidelines</h4>
-                <ul>
-                    <li><strong>Content Hierarchy:</strong> Title â†’ description â†’ actions (top to bottom)</li>
-                    <li><strong>Padding:</strong> 24px on all sides</li>
-                    <li><strong>Border Radius:</strong> 8px for modern look</li>
-                    <li><strong>Elevation:</strong> Subtle shadow for depth</li>
-                    <li><strong>Actions:</strong> Maximum 2 actions per card</li>
+            <div id="borders" class="subsection" style="background-color: #F8F9FA; padding: 32px; border-radius: 8px; margin-bottom: 48px;">
+                <h3 style="font-size: 22px; margin-top: 0;">Borders</h3>
+                
+                <p style="margin-bottom: 24px;">Use borders to indicate interactivity, component states, or to create clear visual separation in layouts. Borders help users understand what can be clicked, what is currently selected, and when something requires attention.</p>
+                
+                <h4 style="font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 16px;">Radius & Border Width</h4>
+                <p style="margin-bottom: 16px;">Radius defines how rounded an element's corners are, while border (stroke) width defines the thickness of its outline, when applicable. Both are defined per brand, component, and size, ensuring visual consistency across the system.</p>
+                
+                <a href="radius-border-tokens-preview.html" class="btn interactive-btn" data-default="#E02419" data-hover="#BD180F" data-pressed="#991008" style="font-family: 'Roboto', sans-serif; display: inline-block; text-decoration: none; background-color: #E02419; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s ease; margin-bottom: 24px;" target="_blank">View Tokens</a>
+                
+                <h4 style="font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 16px;">Common Use Cases</h4>
+                <ul style="margin-left: 24px; margin-bottom: 32px;">
+                    <li style="margin-bottom: 8px;">Selected or active cards</li>
+                    <li style="margin-bottom: 8px;">Input fields in active, error, or unfulfilled states</li>
+                    <li style="margin-bottom: 8px;">Dividers between content sections</li>
                 </ul>
+                
+                <h4 style="font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 16px;">Border Colors & Meaning</h4>
+                <p style="margin-bottom: 16px;">Use border colors consistently to reinforce interaction cues and component states:</p>
+                
+                <table style="width: 100%; border-collapse: collapse; margin-top: 24px; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <thead>
+                        <tr style="background-color: #F8F9FA;">
+                            <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Color</th>
+                            <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Token</th>
+                            <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Hex</th>
+                            <th style="padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #DEE2E6;">Meaning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #E9ECEF;">
+                            <td style="padding: 16px;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <div style="width: 40px; height: 40px; background-color: #B1B7BA; border-radius: 4px; border: 1px solid #DEE2E6;"></div>
+                                    <span style="font-weight: 600;">Gray 400</span>
+                                </div>
+                            </td>
+                            <td style="padding: 16px; font-weight: 600;">Neutral</td>
+                            <td style="padding: 16px;"><div class="color-hex" onclick="copyColor('#B1B7BA')" style="display: inline-block; font-family: monospace; cursor: pointer; padding: 4px 8px; border-radius: 4px; transition: all 0.2s ease; user-select: none;">#B1B7BA</div></td>
+                            <td style="padding: 16px;">Default borders for structure, separation, and non-interactive elements.</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #E9ECEF;">
+                            <td style="padding: 16px;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <div style="width: 40px; height: 40px; background-color: #BD180F; border-radius: 4px; border: 1px solid #DEE2E6;"></div>
+                                    <span style="font-weight: 600;">Red 600</span>
+                                </div>
+                            </td>
+                            <td style="padding: 16px; font-weight: 600;">Error</td>
+                            <td style="padding: 16px;"><div class="color-hex" onclick="copyColor('#BD180F')" style="display: inline-block; font-family: monospace; cursor: pointer; padding: 4px 8px; border-radius: 4px; transition: all 0.2s ease; user-select: none;">#BD180F</div></td>
+                            <td style="padding: 16px;">Error states, invalid fields, required attention.</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #E9ECEF;">
+                            <td style="padding: 16px;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <div style="width: 40px; height: 40px; background-color: #344D76; border-radius: 4px; border: 1px solid #DEE2E6;"></div>
+                                    <span style="font-weight: 600;">Navy 600</span>
+                                </div>
+                            </td>
+                            <td style="padding: 16px; font-weight: 600;">Focus / Active</td>
+                            <td style="padding: 16px;"><div class="color-hex" onclick="copyColor('#344D76')" style="display: inline-block; font-family: monospace; cursor: pointer; padding: 4px 8px; border-radius: 4px; transition: all 0.2s ease; user-select: none;">#344D76</div></td>
+                            <td style="padding: 16px;">Active/selected states, high-visibility interaction cues.</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 16px;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <div style="width: 40px; height: 40px; background-color: #F58220; border-radius: 4px; border: 1px solid #DEE2E6;"></div>
+                                    <span style="font-weight: 600;">Yellow 500</span>
+                                </div>
+                            </td>
+                            <td style="padding: 16px; font-weight: 600;">Warning</td>
+                            <td style="padding: 16px;"><div class="color-hex" onclick="copyColor('#F58220')" style="display: inline-block; font-family: monospace; cursor: pointer; padding: 4px 8px; border-radius: 4px; transition: all 0.2s ease; user-select: none;">#F58220</div></td>
+                            <td style="padding: 16px;">Warning states, caution indicators, or attention-required messages.</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 16px;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <div style="width: 40px; height: 40px; background-color: #42a047; border-radius: 4px; border: 1px solid #DEE2E6;"></div>
+                                    <span style="font-weight: 600;">Green</span>
+                                </div>
+                            </td>
+                            <td style="padding: 16px; font-weight: 600;">Success</td>
+                            <td style="padding: 16px;"><div class="color-hex" onclick="copyColor('#42a047')" style="display: inline-block; font-family: monospace; cursor: pointer; padding: 4px 8px; border-radius: 4px; transition: all 0.2s ease; user-select: none;">#42a047</div></td>
+                            <td style="padding: 16px;">Successful actions, confirmations, and completed processes.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="accessibility" class="subsection" style="background-color: #F8F9FA; padding: 32px; border-radius: 8px; margin-bottom: 48px;">
+                <h3 style="font-size: 22px; margin-top: 0;">Accessibility Requirements</h3>
+                
+                <div class="guidelines-box">
+                    <h4>WCAG AA Compliance (All Brands)</h4>
+                    <ul>
+                        <li><strong>Color Contrast:</strong> Minimum 4.5:1 for normal text, 3:1 for large text</li>
+                        <li><strong>Touch Targets:</strong> Minimum 44×44 pixels</li>
+                        <li><strong>Keyboard Navigation:</strong> All interactive elements must be keyboard accessible</li>
+                        <li><strong>Focus Indicators:</strong> Visible focus states required</li>
+                        <li><strong>Alt Text:</strong> Required for all meaningful images</li>
+                        <li><strong>Semantic HTML:</strong> Use proper heading hierarchy (h1, h2, h3...)</li>
+                    </ul>
+                </div>
             </div>
         </section>
 
-        <!-- Navigation -->
-        <section id="navigation" class="section">
-            <h2>Navigation</h2>
-            <p>Navigation should be intuitive and consistent across the application.</p>
+        <!-- Components -->
+        <section id="components" class="section">
+            <h2>Components</h2>
+            <p>Components use universal structure but adapt colors and fonts to each brand.</p>
 
-            <div class="guidelines-box">
-                <h4>Navigation Principles</h4>
-                <ul>
-                    <li><strong>Clarity:</strong> Use clear, descriptive labels (Title Case for nav items)</li>
-                    <li><strong>Consistency:</strong> Keep navigation in the same location</li>
-                    <li><strong>Hierarchy:</strong> Organize by importance and frequency of use</li>
-                    <li><strong>Active State:</strong> Clearly indicate current location</li>
-                    <li><strong>Mobile:</strong> Use hamburger menu for responsive layouts</li>
-                </ul>
+            <div id="buttons" class="subsection" style="background-color: #F8F9FA; padding: 32px; border-radius: 8px; margin-bottom: 48px;">
+                <h3 style="font-size: 22px; margin-top: 0;">Buttons</h3>
+                <p class="component-note">Title Case is mandatory for all button copy across brands. Use these examples as a quick reference when writing button labels.</p>
+
+                <div class="example-box">
+                    <h4>Button Text Examples</h4>
+                    <div class="grid-2">
+                        <div>
+                            <p style="background-color: #65C763; color: white; padding: 8px 12px; border-radius: 4px; margin-bottom: 12px; font-weight: 600;"><strong>✓ Correct (Title Case):</strong></p>
+                            <ul>
+                                <li>Save Changes</li>
+                                <li>Learn More</li>
+                                <li>Get Started</li>
+                                <li>View Details</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <p style="background-color: #BD180F; color: white; padding: 8px 12px; border-radius: 4px; margin-bottom: 12px; font-weight: 600;"><strong>✗ Incorrect:</strong></p>
+                            <ul>
+                                <li>save changes</li>
+                                <li>LEARN MORE</li>
+                                <li>get Started</li>
+                                <li>View details</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Button Size Variants -->
+                <div style="margin-bottom: 32px;" data-brand="tln">
+                    <h4 style="font-size: 18px; font-weight: 600; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid #DEE2E6;">
+                        Button Size Variants
+                    </h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px; padding: 32px; background: #F8F9FA; border-radius: 8px;">
+                        <div style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+                            <button class="interactive-btn" 
+                                    data-default="#E02419" 
+                                    data-hover="#BD180F" 
+                                    data-pressed="#991008"
+                                    style="font-family: 'Roboto', sans-serif; background-color: #E02419; padding: 8px 16px; font-size: 14px; border: none; border-radius: 6px; color: white; font-weight: 600; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s ease; margin-bottom: 16px;">
+                                Small Button
+                            </button>
+                            <div style="font-size: 12px; color: #6C757D; line-height: 1.6;">
+                                <p style="margin: 4px 0;"><strong>Font:</strong> Roboto</p>
+                                <p style="margin: 4px 0;"><strong>Font Size:</strong> 14px</p>
+                                <p style="margin: 4px 0;"><strong>Padding:</strong> 8px 16px</p>
+                                <p style="margin: 4px 0;"><strong>Border Radius:</strong> 6px</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+                            <button class="interactive-btn" 
+                                    data-default="#E02419" 
+                                    data-hover="#BD180F" 
+                                    data-pressed="#991008"
+                                    style="font-family: 'Roboto', sans-serif; background-color: #E02419; padding: 12px 24px; font-size: 16px; border: none; border-radius: 8px; color: white; font-weight: 600; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s ease; margin-bottom: 16px;">
+                                Medium Button
+                            </button>
+                            <div style="font-size: 12px; color: #6C757D; line-height: 1.6;">
+                                <p style="margin: 4px 0;"><strong>Font:</strong> Roboto</p>
+                                <p style="margin: 4px 0;"><strong>Font Size:</strong> 16px</p>
+                                <p style="margin: 4px 0;"><strong>Padding:</strong> 12px 24px</p>
+                                <p style="margin: 4px 0;"><strong>Border Radius:</strong> 8px</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+                            <button class="interactive-btn" 
+                                    data-default="#E02419" 
+                                    data-hover="#BD180F" 
+                                    data-pressed="#991008"
+                                    style="font-family: 'Roboto', sans-serif; background-color: #E02419; padding: 16px 32px; font-size: 18px; border: none; border-radius: 10px; color: white; font-weight: 600; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s ease; margin-bottom: 16px;">
+                                Large Button
+                            </button>
+                            <div style="font-size: 12px; color: #6C757D; line-height: 1.6;">
+                                <p style="margin: 4px 0;"><strong>Font:</strong> Roboto</p>
+                                <p style="margin: 4px 0;"><strong>Font Size:</strong> 18px</p>
+                                <p style="margin: 4px 0;"><strong>Padding:</strong> 16px 32px</p>
+                                <p style="margin: 4px 0;"><strong>Border Radius:</strong> 10px</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Button Animation -->
+                <div style="margin-top: 32px;" data-brand="tln">
+                    <h4 style="font-size: 18px; font-weight: 600; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid #DEE2E6;">
+                        Button Animation
+                    </h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;">
+                        <div style="padding: 16px; background: #F8F9FA; border-radius: 8px;">
+                            <h5 style="margin: 0 0 8px 0; font-weight: 600; color: #212529;">Default State</h5>
+                            <p style="margin: 0; font-size: 14px; color: #6C757D;">Base button state with shadow</p>
+                        </div>
+                        <div style="padding: 16px; background: #F8F9FA; border-radius: 8px;">
+                            <h5 style="margin: 0 0 8px 0; font-weight: 600; color: #212529;">Hover State</h5>
+                            <p style="margin: 0; font-size: 14px; color: #6C757D;">Darker shade + scale up + enhanced shadow</p>
+                        </div>
+                        <div style="padding: 16px; background: #F8F9FA; border-radius: 8px;">
+                            <h5 style="margin: 0 0 8px 0; font-weight: 600; color: #212529;">Pressed State</h5>
+                            <p style="margin: 0; font-size: 14px; color: #6C757D;">Darkest shade + scale down</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-playground" style="margin-top: 48px;">
+                    <h4 style="font-size: 18px; font-weight: 600; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid #DEE2E6;">Button States Playground</h4>
+                    <p style="margin-bottom: 24px; color: #6C757D;">Select a hue to see button states. Click the buttons or choose a state to preview the styling.</p>
+
+                <div style="margin-bottom: 32px; padding: 20px; background: #F8F9FA; border-radius: 8px; border: 1px solid #DEE2E6;">
+                    <label for="hue-selector" style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 12px; color: #212529;">
+                        Select Hue:
+                    </label>
+                    <select id="hue-selector" style="width: 100%; max-width: 300px; padding: 10px 16px; border: 2px solid #DEE2E6; border-radius: 6px; font-size: 16px; font-weight: 500; background-color: white; cursor: pointer; transition: border-color 0.2s;">
+                        <option value="tln-red">TLN Red</option>
+                        <option value="indigo">Indigo</option>
+                        <option value="cyan">Cyan</option>
+                        <option value="green">Green</option>
+                        <option value="purple">Purple</option>
+                        <option value="yellow">Yellow</option>
+                    </select>
+                        </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px;">
+                    <div>
+                            <h5 style="font-size: 18px; font-weight: 600; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid #DEE2E6;">
+                            Primary Buttons
+                            </h5>
+                            <div style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
+                            <button id="primary-btn" class="interactive-button primary-btn" 
+                                        style="font-family: 'Roboto', sans-serif; padding: 12px 24px; border: none; border-radius: 8px; color: white; font-weight: 600; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s ease; min-width: 160px; font-size: 14px;">
+                                Click Me
+                            </button>
+                            
+                            <div style="width: 100%;">
+                                <label style="display: flex; align-items: center; padding: 8px 0; cursor: pointer; font-size: 14px;">
+                                    <input type="radio" name="primary-state" value="default" checked style="margin-right: 12px; cursor: pointer;">
+                                    <span style="flex: 1;"><strong>DEFAULT:</strong> <span class="primary-color-code" style="font-family: monospace; font-size: 12px; color: #6C757D;">#E02419</span></span>
+                                </label>
+                                <label style="display: flex; align-items: center; padding: 8px 0; cursor: pointer; font-size: 14px;">
+                                    <input type="radio" name="primary-state" value="hover" style="margin-right: 12px; cursor: pointer;">
+                                    <span style="flex: 1;"><strong>HOVER:</strong> <span class="primary-hover-code" style="font-family: monospace; font-size: 12px; color: #6C757D;">#BD180F</span></span>
+                                </label>
+                                <label style="display: flex; align-items: center; padding: 8px 0; cursor: pointer; font-size: 14px;">
+                                    <input type="radio" name="primary-state" value="pressed" style="margin-right: 12px; cursor: pointer;">
+                                    <span style="flex: 1;"><strong>PRESSED:</strong> <span class="primary-pressed-code" style="font-family: monospace; font-size: 12px; color: #6C757D;">#991008</span></span>
+                                </label>
+                                <label style="display: flex; align-items: center; padding: 8px 0; cursor: pointer; font-size: 14px;">
+                                    <input type="radio" name="primary-state" value="disabled" style="margin-right: 12px; cursor: pointer;">
+                                    <span style="flex: 1;"><strong>DISABLED:</strong> <span style="font-family: monospace; font-size: 12px; color: #6C757D;">#C6CACC</span></span>
+                                </label>
+                            </div>
+                            </div>
+                        </div>
+
+                    <div>
+                            <h5 style="font-size: 18px; font-weight: 600; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid #DEE2E6;">
+                            Secondary Buttons
+                            </h5>
+                            <div style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
+                            <button id="secondary-btn" class="interactive-button secondary-btn" 
+                                        style="font-family: 'Roboto', sans-serif; padding: 12px 24px; border: 2px solid #E02419; border-radius: 8px; background-color: transparent; color: #E02419; font-weight: 600; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s ease; min-width: 160px; font-size: 14px;">
+                                Click Me
+                            </button>
+                            
+                            <div style="width: 100%;">
+                                <label style="display: flex; align-items: center; padding: 8px 0; cursor: pointer; font-size: 14px;">
+                                    <input type="radio" name="secondary-state" value="default" checked style="margin-right: 12px; cursor: pointer;">
+                                    <span style="flex: 1;"><strong>DEFAULT:</strong> <span class="secondary-default-text" style="font-family: monospace; font-size: 12px; color: #6C757D;">Transparent / <span class="secondary-border-code">#E02419</span></span></span>
+                                </label>
+                                <label style="display: flex; align-items: center; padding: 8px 0; cursor: pointer; font-size: 14px;">
+                                    <input type="radio" name="secondary-state" value="hover" style="margin-right: 12px; cursor: pointer;">
+                                    <span style="flex: 1;"><strong>HOVER:</strong> <span class="secondary-hover-code" style="font-family: monospace; font-size: 12px; color: #6C757D;">#FFE7E5</span></span>
+                                </label>
+                                <label style="display: flex; align-items: center; padding: 8px 0; cursor: pointer; font-size: 14px;">
+                                    <input type="radio" name="secondary-state" value="pressed" style="margin-right: 12px; cursor: pointer;">
+                                    <span style="flex: 1;"><strong>PRESSED:</strong> <span class="secondary-pressed-code" style="font-family: monospace; font-size: 12px; color: #6C757D;">#F5AFAB</span></span>
+                                </label>
+                                <label style="display: flex; align-items: center; padding: 8px 0; cursor: pointer; font-size: 14px;">
+                                    <input type="radio" name="secondary-state" value="disabled" style="margin-right: 12px; cursor: pointer;">
+                                    <span style="flex: 1;"><strong>DISABLED:</strong> <span style="font-family: monospace; font-size: 12px; color: #6C757D;">#B1B7BA</span></span>
+                                </label>
+                        </div>
+                    </div>
+                </div>
+
+                    <div>
+                            <h5 style="font-size: 18px; font-weight: 600; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid #DEE2E6;">
+                            Tertiary Buttons
+                            </h5>
+                            <div style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
+                            <button id="tertiary-btn" class="interactive-button tertiary-btn" 
+                                        style="font-family: 'Roboto', sans-serif; padding: 12px 24px; border: 2px solid #566066; border-radius: 8px; background-color: transparent; color: #566066; font-weight: 600; cursor: pointer; transition: all 0.2s ease; min-width: 160px; font-size: 14px;">
+                                Click Me
+                            </button>
+                            
+                            <div style="width: 100%;">
+                                <label style="display: flex; align-items: center; padding: 8px 0; cursor: pointer; font-size: 14px;">
+                                    <input type="radio" name="tertiary-state" value="default" checked style="margin-right: 12px; cursor: pointer;">
+                                    <span style="flex: 1;"><strong>DEFAULT:</strong> <span style="font-family: monospace; font-size: 12px; color: #6C757D;">Transparent / #566066</span></span>
+                                </label>
+                                <label style="display: flex; align-items: center; padding: 8px 0; cursor: pointer; font-size: 14px;">
+                                    <input type="radio" name="tertiary-state" value="hover" style="margin-right: 12px; cursor: pointer;">
+                                    <span style="flex: 1;"><strong>HOVER:</strong> <span style="font-family: monospace; font-size: 12px; color: #6C757D;">#E8E8E8</span></span>
+                                </label>
+                                <label style="display: flex; align-items: center; padding: 8px 0; cursor: pointer; font-size: 14px;">
+                                    <input type="radio" name="tertiary-state" value="pressed" style="margin-right: 12px; cursor: pointer;">
+                                    <span style="flex: 1;"><strong>PRESSED:</strong> <span style="font-family: monospace; font-size: 12px; color: #6C757D;">#C6CACC</span></span>
+                                </label>
+                                <label style="display: flex; align-items: center; padding: 8px 0; cursor: pointer; font-size: 14px;">
+                                    <input type="radio" name="tertiary-state" value="disabled" style="margin-right: 12px; cursor: pointer;">
+                                    <span style="flex: 1;"><strong>DISABLED:</strong> <span style="font-family: monospace; font-size: 12px; color: #6C757D;">#B1B7BA</span></span>
+                                </label>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                </div>
             </div>
-        </section>
 
-        <!-- Web Guidelines -->
-        <section id="web" class="section">
-            <h2>Web Guidelines</h2>
-            <p>Specific guidelines for web applications and websites.</p>
+            <div id="social-media" class="subsection" style="background-color: #F8F9FA; padding: 32px; border-radius: 8px; margin-bottom: 48px;">
+                <h3 style="font-size: 22px; margin-top: 0;">Social Media</h3>
+                <p class="component-note">Leverage the same core structure as buttons, ensuring message clarity while flexing brand-specific elements.</p>
 
-            <div class="grid-2">
-                <div class="info-box">
-                    <h4>Responsive Breakpoints</h4>
+                <div class="info-box" style="background-color: #F8F9FA;">
+                    <h4>Core Guidelines</h4>
                     <ul>
-                        <li><strong>Mobile:</strong> 320px - 767px</li>
-                        <li><strong>Tablet:</strong> 768px - 1023px</li>
-                        <li><strong>Desktop:</strong> 1024px - 1439px</li>
-                        <li><strong>Large Desktop:</strong> 1440px+</li>
+                        <li>Always apply Title Case to headlines and callouts.</li>
+                        <li>Use the active brand color palette for backgrounds and overlays.</li>
+                        <li>Pair typography tokens with platform-specific contrast checks.</li>
                     </ul>
-                </div>
-                <div class="info-box">
-                    <h4>Grid System</h4>
-                    <ul>
-                        <li><strong>Columns:</strong> 12-column grid</li>
-                        <li><strong>Gutter:</strong> 24px (16px on mobile)</li>
-                        <li><strong>Max Width:</strong> 1440px container</li>
-                        <li><strong>Margin:</strong> 24px on sides</li>
-                    </ul>
-                </div>
             </div>
 
-            <div class="guidelines-box">
-                <h4>Web Performance</h4>
-                <ul>
-                    <li><strong>Images:</strong> Use WebP format with fallbacks</li>
-                    <li><strong>Loading:</strong> Lazy load images below the fold</li>
-                    <li><strong>Fonts:</strong> Subset fonts to reduce file size</li>
-                    <li><strong>Caching:</strong> Cache static assets aggressively</li>
-                </ul>
-            </div>
-        </section>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>Feed Posts</h4>
+                        <ul>
+                            <li>1080×1350 (4:5) framing with 60px margin on all edges.</li>
+                            <li>Gotham handles headlines and subtitles; Roboto appears only in optional footer copy.</li>
+                            <li>Eyebrow info: CAPSLOCK, Gotham Book or Medium, minimum size 48px.</li>
+                            <li>Headlines: Gotham Ultra (preferred) or Bold, minimum size 80px.</li>
+                            <li>Optional URL (<code>tln.ca</code>): Gotham Bold, 80px, anchored bottom center for collab posts.</li>
+                            <li>Subtitles: Gotham Bold or Medium, never smaller than 48px.</li>
+                            <li>Footer copy (only when necessary): Roboto 40px minimum, capped at two supporting lines.</li>
+                            <li><strong>Note:</strong> When creating Illustrator files, make the document 2px bigger in width and height than the artboard to avoid white line glitches around edges.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>Story / Reel Frames</h4>
+                        <ul>
+                            <li>1080x1920 px (9:16) 250px top/bottom.</li>
+                            <li>CTA button uses the same border-radius and padding as standard buttons.</li>
+                            <li>Font guidelines same as feed.</li>
+                        </ul>
+                    </div>
+                </div>
 
-        <!-- Social Media Guidelines -->
-        <section id="social" class="section">
-            <h2>Social Media Guidelines</h2>
-            <p>Standards for creating social media graphics and content.</p>
+                <!-- Templates (TLN only) -->
+                <div data-brand="tln" style="margin-top: 48px;">
+                    <h4 style="font-size: 18px; font-weight: 600; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid #DEE2E6;">
+                        Templates
+                    </h4>
+                    <p class="component-note" style="margin-bottom: 24px;">Download ready-to-use generic templates for social media posts.</p>
 
-            <h3>Image Dimensions</h3>
-            <div class="social-specs">
-                <div class="spec-card">
-                    <h4>Instagram</h4>
-                    <ul>
-                        <li>Feed Post: 1080 Ã— 1080px (1:1)</li>
-                        <li>Story: 1080 Ã— 1920px (9:16)</li>
-                        <li>Profile: 320 Ã— 320px</li>
-                    </ul>
-                </div>
-                <div class="spec-card">
-                    <h4>Facebook</h4>
-                    <ul>
-                        <li>Feed Post: 1200 Ã— 630px</li>
-                        <li>Cover Photo: 820 Ã— 312px</li>
-                        <li>Profile: 180 Ã— 180px</li>
-                    </ul>
-                </div>
-                <div class="spec-card">
-                    <h4>Twitter/X</h4>
-                    <ul>
-                        <li>Feed Post: 1200 Ã— 675px (16:9)</li>
-                        <li>Header: 1500 Ã— 500px</li>
-                        <li>Profile: 400 Ã— 400px</li>
-                    </ul>
-                </div>
-                <div class="spec-card">
-                    <h4>LinkedIn</h4>
-                    <ul>
-                        <li>Feed Post: 1200 Ã— 627px</li>
-                        <li>Cover Photo: 1584 Ã— 396px</li>
-                        <li>Profile: 400 Ã— 400px</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="guidelines-box">
-                <h4>Social Media Best Practices</h4>
-                <ul>
-                    <li><strong>Safe Zones:</strong> Keep important content 10% away from edges</li>
-                    <li><strong>Text:</strong> Maximum 20% of image should be text (except for stories)</li>
-                    <li><strong>File Size:</strong> Keep under 5MB for optimal loading</li>
-                    <li><strong>Format:</strong> Use PNG for graphics with text, JPG for photos</li>
-                    <li><strong>Branding:</strong> Include logo in bottom right corner</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Print Guidelines -->
-        <section id="print" class="section">
-            <h2>Print Guidelines</h2>
-            <p>Standards for creating print materials like brochures, business cards, and posters.</p>
-
-            <div class="guidelines-box">
-                <h4>Technical Specifications</h4>
-                <ul>
-                    <li><strong>Resolution:</strong> Minimum 300 DPI for print quality</li>
-                    <li><strong>Color Mode:</strong> CMYK (not RGB)</li>
-                    <li><strong>Bleed:</strong> 3mm (.125 inch) on all sides</li>
-                    <li><strong>Safe Zone:</strong> Keep text 5mm from trim edge</li>
-                    <li><strong>File Format:</strong> PDF/X-1a or PDF/X-4 for printing</li>
-                </ul>
-            </div>
-
-            <h3>Common Print Sizes</h3>
-            <div class="print-specs">
-                <div class="spec-card">
-                    <h4>Business Cards</h4>
-                    <p>3.5 Ã— 2 inches (89 Ã— 51mm)</p>
-                </div>
-                <div class="spec-card">
-                    <h4>Letterhead</h4>
-                    <p>8.5 Ã— 11 inches (216 Ã— 279mm)</p>
-                </div>
-                <div class="spec-card">
-                    <h4>Flyer</h4>
-                    <p>8.5 Ã— 11 inches (A4)</p>
-                </div>
-                <div class="spec-card">
-                    <h4>Poster</h4>
-                    <p>18 Ã— 24 inches / 24 Ã— 36 inches</p>
+                    <div class="grid-2" style="margin-top: 24px;">
+                        <div class="card">
+                            <h4>Feed Post Template</h4>
+                            <p>Instagram and Facebook feed post template (1080×1350px)</p>
+                            <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
+                                <a href="https://tlntv-my.sharepoint.com/:u:/g/personal/graphics_tlnmediagroup_com/IQDha199W-8-QK0h6Jn3B-3NAYA83pN6U8Ly5C2UxqkTw-4?e=kknd4G" class="btn interactive-btn" data-default="#E02419" data-hover="#BD180F" data-pressed="#991008" style="width: 100%; text-align: center; text-decoration: none; display: inline-block; background-color: #E02419; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s ease;" target="_blank">Download AI File</a>
+                                <a href="https://tlntv-my.sharepoint.com/:u:/g/personal/graphics_tlnmediagroup_com/IQDv6yujfyxgQrlAchWQQ3z5AV7YaEG5yJuNzh6od_vYMSQ?e=yBsCz4" class="btn interactive-btn" data-default="#E02419" data-hover="#BD180F" data-pressed="#991008" style="width: 100%; text-align: center; text-decoration: none; display: inline-block; background-color: #E02419; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s ease;" target="_blank">Download Figma File</a>
+                                <a href="https://www.canva.com/design/DAG569kHk9M/yWoUEF9hKpdHj1-OQPyu8g/edit" class="btn interactive-btn" data-default="#E02419" data-hover="#BD180F" data-pressed="#991008" style="width: 100%; text-align: center; text-decoration: none; display: inline-block; background-color: #E02419; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s ease;" target="_blank">Open in Canva</a>
+                                <p style="margin-top: 8px; font-size: 14px; color: #6C757D; font-style: italic;">Note: Files should be copied to your computer. Never delete files from the original folder.</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h4>Story / Reel Template</h4>
+                            <p>Instagram and Facebook Stories/Reels template (1080×1920px)</p>
+                            <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
+                                <a href="#" class="btn interactive-btn" data-default="#E02419" data-hover="#BD180F" data-pressed="#991008" style="width: 100%; text-align: center; text-decoration: none; display: inline-block; background-color: #E02419; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s ease;" target="_blank">Download AI File</a>
+                                <a href="#" class="btn interactive-btn" data-default="#E02419" data-hover="#BD180F" data-pressed="#991008" style="width: 100%; text-align: center; text-decoration: none; display: inline-block; background-color: #E02419; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s ease;" target="_blank">Open in Figma</a>
+                                <a href="#" class="btn interactive-btn" data-default="#E02419" data-hover="#BD180F" data-pressed="#991008" style="width: 100%; text-align: center; text-decoration: none; display: inline-block; background-color: #E02419; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s ease;" target="_blank">Open in Canva</a>
+                                <p style="margin-top: 8px; font-size: 14px; color: #6C757D; font-style: italic;">Note: Files should be copied to your computer. Never delete files from the original folder.</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             <div class="info-box">
-                <h4>Print Color Conversion</h4>
-                <p>When converting web colors to print, use these CMYK values:</p>
+                <h4>Component Philosophy</h4>
+                <p>We build components once with universal structure, then theme them per brand using color and typography variables. This means:</p>
                 <ul>
-                    <li><strong>Primary Blue (#0066CC):</strong> C:100 M:60 Y:0 K:0</li>
-                    <li><strong>Success Green (#28A745):</strong> C:75 M:0 Y:100 K:0</li>
-                    <li><strong>Text Primary (#212529):</strong> C:70 M:65 Y:64 K:85</li>
+                    <li>✅ Update button padding once, affects all brands</li>
+                    <li>✅ Fix an accessibility issue once, all brands benefit</li>
+                    <li>✅ Designers can switch brands with one click in Figma</li>
+                    <li>✅ 70% less maintenance overhead</li>
                 </ul>
             </div>
         </section>
 
-        <!-- Resources -->
-        <section id="resources" class="section">
-            <h2>Resources</h2>
-            <p>Download templates and access design tools.</p>
-
-            <div class="grid-2">
-                <div class="card">
-                    <h3>Figma Library</h3>
-                    <p>Access our complete component library in Figma with all styles, components, and templates.</p>
-                    <button class="btn btn-primary">Open in Figma</button>
-                </div>
-                <div class="card">
-                    <h3>Brand Assets</h3>
-                    <p>Download logos, icons, and other brand assets for use in your projects.</p>
-                    <button class="btn btn-secondary">Download assets</button>
-                </div>
-            </div>
-
-            <div class="info-box">
-                <h4>Helpful Tools</h4>
+        <!-- Guidelines -->
+        <section id="guidelines" class="section">
+            <h2>Guidelines</h2>
+            
+            <div class="guidelines-box">
+                <h3>Review Checklist for All Brands</h3>
+                <p>Before any design goes live, verify:</p>
+                
+                <h4>Universal Requirements (All Brands)</h4>
                 <ul>
-                    <li><strong>WebAIM Contrast Checker:</strong> Test color contrast ratios</li>
-                    <li><strong>Figma Plugins:</strong> Design Lint, Stark (accessibility checker)</li>
-                    <li><strong>Color Palette Generators:</strong> Coolors, Adobe Color</li>
-                    <li><strong>Type Scale Calculator:</strong> Type-scale.com</li>
+                    <li>☐ Button text uses Title Case</li>
+                    <li>☐ Heading text uses Title Case</li>
+                    <li>☐ Spacing values from universal scale (4px, 8px, 16px...)</li>
+                    <li>☐ Component structure matches design system</li>
+                    <li>☐ Color contrast meets WCAG AA (4.5:1 minimum)</li>
+                    <li>☐ Touch targets at least 44×44 pixels</li>
+                </ul>
+
+                <h4>Brand-Specific Requirements</h4>
+                <ul>
+                    <li>☐ Using approved brand colors only</li>
+                    <li>☐ Using correct brand font</li>
+                    <li>☐ Logo usage follows brand guidelines</li>
+                    <li>☐ Photography/illustration style matches brand</li>
                 </ul>
             </div>
 
             <div class="info-box">
-                <h4>Questions or Feedback?</h4>
-                <p>If you have questions about the design system or suggestions for improvement, please reach out to the design team.</p>
+                <h3>When to Use Universal vs. Brand-Specific Rules</h3>
+                <p><strong>If in doubt, make it universal.</strong> Only keep things brand-specific if they truly affect brand identity. Remember: the more we standardize, the more efficient we become.</p>
             </div>
         </section>
 
         <footer class="footer">
-            <p>Design System Documentation v1.0 | Last updated: October 2025</p>
+            <p>Multi-Brand Design System v1.0 | Last updated: October 2025</p>
         </footer>
     </main>
 
-    <script src="script.js"></script>
+    <script>
+        // Mobile menu toggle functionality
+        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+        const sidebar = document.querySelector('.sidebar');
+        const sidebarOverlay = document.querySelector('.sidebar-overlay');
+        
+        function toggleMobileMenu() {
+            sidebar.classList.toggle('open');
+            sidebarOverlay.classList.toggle('active');
+            mobileMenuToggle.classList.toggle('active');
+        }
+        
+        mobileMenuToggle.addEventListener('click', toggleMobileMenu);
+        sidebarOverlay.addEventListener('click', toggleMobileMenu);
+        
+        // Close menu when clicking on a nav link (mobile only)
+        const navLinks = document.querySelectorAll('.nav-links a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+        
+        // Brand switcher functionality
+        const brandSelect = document.getElementById('brand-select');
+        const brandShowcases = document.querySelectorAll('.brand-showcase');
+
+        function updateBrandDisplay(selectedBrand) {
+            // Update sidebar background color based on brand
+            const sidebar = document.querySelector('.sidebar');
+            const brandColors = {
+                'tmg': '#E8EDF3',
+                'tln': '#FFE7E5',
+                'mediaset': '#D0F0F5',
+                'univision': '#E8D9ED',
+                'salsa': '#F7F2FF'
+            };
+            if (sidebar && brandColors[selectedBrand]) {
+                sidebar.style.backgroundColor = brandColors[selectedBrand];
+            }
+            
+            // Update brand showcases
+            brandShowcases.forEach(showcase => {
+                if (showcase.dataset.brand === selectedBrand) {
+                    showcase.style.display = 'block';
+                } else {
+                    showcase.style.display = 'none';
+                }
+            });
+            
+            // Update guidelines boxes with data-brand attribute
+            const guidelinesBoxes = document.querySelectorAll('.guidelines-box[data-brand]');
+            guidelinesBoxes.forEach(box => {
+                if (box.dataset.brand === selectedBrand) {
+                    box.style.display = 'block';
+                } else {
+                    box.style.display = 'none';
+                }
+            });
+            
+            // Update other elements with data-brand attribute (like button size section)
+            const brandElements = document.querySelectorAll('[data-brand]:not(.brand-showcase):not(.guidelines-box)');
+            brandElements.forEach(element => {
+                if (element.dataset.brand === selectedBrand) {
+                    element.style.display = 'block';
+                } else {
+                    element.style.display = 'none';
+                }
+            });
+            
+            // Update "Complete Color System" button styling - all buttons red
+            const tmgColorBtn = document.querySelector('#tmg-color-system .btn');
+            const tlnColorBtn = document.querySelector('#tln-color-system .btn');
+            
+            // TMG button styling - always red
+            if (tmgColorBtn) {
+                tmgColorBtn.style.backgroundColor = '#E02419';
+                tmgColorBtn.style.color = 'white';
+                tmgColorBtn.style.border = '2px solid #E02419';
+                tmgColorBtn.addEventListener('mouseenter', function() {
+                    this.style.backgroundColor = '#BD180F';
+                    this.style.borderColor = '#BD180F';
+                });
+                tmgColorBtn.addEventListener('mouseleave', function() {
+                    this.style.backgroundColor = '#E02419';
+                    this.style.borderColor = '#E02419';
+                });
+                tmgColorBtn.addEventListener('mousedown', function() {
+                    this.style.backgroundColor = '#991008';
+                    this.style.borderColor = '#991008';
+                });
+                tmgColorBtn.addEventListener('mouseup', function() {
+                    this.style.backgroundColor = '#BD180F';
+                    this.style.borderColor = '#BD180F';
+                });
+            }
+            
+            // TLN button styling - always red
+            if (tlnColorBtn) {
+                tlnColorBtn.style.backgroundColor = '#E02419';
+                tlnColorBtn.style.color = 'white';
+                tlnColorBtn.style.border = '2px solid #E02419';
+                tlnColorBtn.addEventListener('mouseenter', function() {
+                    this.style.backgroundColor = '#BD180F';
+                    this.style.borderColor = '#BD180F';
+                });
+                tlnColorBtn.addEventListener('mouseleave', function() {
+                    this.style.backgroundColor = '#E02419';
+                    this.style.borderColor = '#E02419';
+                });
+                tlnColorBtn.addEventListener('mousedown', function() {
+                    this.style.backgroundColor = '#991008';
+                    this.style.borderColor = '#991008';
+                });
+                tlnColorBtn.addEventListener('mouseup', function() {
+                    this.style.backgroundColor = '#BD180F';
+                    this.style.borderColor = '#BD180F';
+                });
+            }
+        }
+
+        brandSelect.addEventListener('change', function() {
+            updateBrandDisplay(this.value);
+        });
+        
+        // Initialize with default brand (TMG)
+        updateBrandDisplay('tmg');
+
+        // Color configurations for each hue - all colors stay in their own family
+        const colorConfigs = {
+            'tln-red': {
+                primary: { default: '#E02419', hover: '#BD180F', pressed: '#991008', disabled: '#C6CACC' },
+                secondary: { default: 'transparent', hover: '#FFE7E5', pressed: '#F5AFAB', disabled: '#B1B7BA', border: '#E02419' },
+                tertiary: { default: 'transparent', hover: '#E8E8E8', pressed: '#C6CACC', disabled: '#B1B7BA', text: '#566066', border: '#566066' },
+                textColor: 'white'
+            },
+            'indigo': {
+                primary: { default: '#1E4A7A', hover: '#153A66', pressed: '#102D4D', disabled: '#C6CACC' },
+                secondary: { default: 'transparent', hover: '#D9EBFF', pressed: '#A8CAF0', disabled: '#B1B7BA', border: '#1E4A7A' },
+                tertiary: { default: 'transparent', hover: '#E8E8E8', pressed: '#C6CACC', disabled: '#B1B7BA', text: '#566066', border: '#566066' },
+                textColor: 'white'
+            },
+            'cyan': {
+                primary: { default: '#45C4FA', hover: '#0F89BD', pressed: '#065C80', disabled: '#C6CACC' },
+                secondary: { default: 'transparent', hover: '#D9F4FF', pressed: '#AADDF2', disabled: '#B1B7BA', border: '#45C4FA' },
+                tertiary: { default: 'transparent', hover: '#E8E8E8', pressed: '#C6CACC', disabled: '#B1B7BA', text: '#566066', border: '#566066' },
+                textColor: 'white'
+            },
+            'green': {
+                primary: { default: '#027945', hover: '#156140', pressed: '#0B3824', disabled: '#C6CACC' },
+                secondary: { default: 'transparent', hover: '#DAF2E8', pressed: '#BAE8D4', disabled: '#B1B7BA', border: '#027945' },
+                tertiary: { default: 'transparent', hover: '#E8E8E8', pressed: '#C6CACC', disabled: '#B1B7BA', text: '#566066', border: '#566066' },
+                textColor: 'white'
+            },
+            'purple': {
+                primary: { default: '#601F78', hover: '#38004D', pressed: '#250033', disabled: '#C6CACC' },
+                secondary: { default: 'transparent', hover: '#FAEDFF', pressed: '#EACBF5', disabled: '#B1B7BA', border: '#601F78' },
+                tertiary: { default: 'transparent', hover: '#E8E8E8', pressed: '#C6CACC', disabled: '#B1B7BA', text: '#566066', border: '#566066' },
+                textColor: 'white'
+            },
+            'yellow': {
+                primary: { default: '#FDDE35', hover: '#D4D11F', pressed: '#B8B50C', disabled: '#C6CACC' },
+                secondary: { default: 'transparent', hover: '#FEFAE5', pressed: '#FAF2C8', disabled: '#B1B7BA', border: '#E8C717' },
+                tertiary: { default: 'transparent', hover: '#E8E8E8', pressed: '#C6CACC', disabled: '#B1B7BA', text: '#566066', border: '#566066' },
+                textColor: '#0C1219'
+            }
+        };
+
+        // Function to update button colors based on selected hue
+        function updateButtonColors(hue) {
+            const config = colorConfigs[hue];
+            if (!config) return;
+
+            const primaryBtn = document.getElementById('primary-btn');
+            const secondaryBtn = document.getElementById('secondary-btn');
+            const tertiaryBtn = document.getElementById('tertiary-btn');
+
+            // Update Primary Button
+            if (primaryBtn) {
+                primaryBtn.style.backgroundColor = config.primary.default;
+                primaryBtn.style.color = config.textColor;
+                primaryBtn.setAttribute('data-default', config.primary.default);
+                primaryBtn.setAttribute('data-hover', config.primary.hover);
+                primaryBtn.setAttribute('data-pressed', config.primary.pressed);
+                primaryBtn.setAttribute('data-disabled', config.primary.disabled);
+                
+                // Update color codes
+                document.querySelector('.primary-color-code').textContent = config.primary.default;
+                document.querySelector('.primary-hover-code').textContent = config.primary.hover;
+                document.querySelector('.primary-pressed-code').textContent = config.primary.pressed;
+            }
+
+            // Update Secondary Button
+            if (secondaryBtn) {
+                secondaryBtn.style.borderColor = config.secondary.border;
+                secondaryBtn.style.color = config.secondary.border;
+                secondaryBtn.style.backgroundColor = config.secondary.default;
+                secondaryBtn.setAttribute('data-default', config.secondary.default);
+                secondaryBtn.setAttribute('data-hover', config.secondary.hover);
+                secondaryBtn.setAttribute('data-pressed', config.secondary.pressed);
+                secondaryBtn.setAttribute('data-disabled', config.secondary.disabled);
+                secondaryBtn.setAttribute('data-border', config.secondary.border);
+                
+                // Update color codes
+                document.querySelector('.secondary-border-code').textContent = config.secondary.border;
+                document.querySelector('.secondary-hover-code').textContent = config.secondary.hover;
+                document.querySelector('.secondary-pressed-code').textContent = config.secondary.pressed;
+            }
+
+            // Update Tertiary Button
+            if (tertiaryBtn) {
+                tertiaryBtn.style.backgroundColor = config.tertiary.default;
+                tertiaryBtn.style.color = config.tertiary.text;
+                tertiaryBtn.style.borderColor = config.tertiary.border;
+                tertiaryBtn.style.borderWidth = '2px';
+                tertiaryBtn.style.borderStyle = 'solid';
+                tertiaryBtn.setAttribute('data-default', config.tertiary.default);
+                tertiaryBtn.setAttribute('data-hover', config.tertiary.hover);
+                tertiaryBtn.setAttribute('data-pressed', config.tertiary.pressed);
+                tertiaryBtn.setAttribute('data-disabled', config.tertiary.disabled);
+            }
+
+            // Reset radio buttons to default
+            document.querySelector('input[name="primary-state"][value="default"]').checked = true;
+            document.querySelector('input[name="secondary-state"][value="default"]').checked = true;
+            document.querySelector('input[name="tertiary-state"][value="default"]').checked = true;
+            
+            // Update button states
+            updateButtonState('primary', 'default');
+            updateButtonState('secondary', 'default');
+            updateButtonState('tertiary', 'default');
+        }
+
+        // Function to update button state based on radio selection
+        function updateButtonState(type, state) {
+            const btn = document.getElementById(type + '-btn');
+            if (!btn) return;
+
+            const config = colorConfigs[document.getElementById('hue-selector').value];
+            if (!config) return;
+
+            const buttonConfig = config[type];
+            const isDisabled = state === 'disabled';
+
+            if (type === 'primary') {
+                if (isDisabled) {
+                    btn.style.backgroundColor = buttonConfig.disabled;
+                    btn.style.color = '#838C91';
+                    btn.style.cursor = 'not-allowed';
+                    btn.disabled = true;
+                } else {
+                    btn.disabled = false;
+                    btn.style.cursor = 'pointer';
+                    btn.style.color = config.textColor;
+                    btn.style.backgroundColor = buttonConfig[state];
+                    if (state === 'hover') {
+                        btn.style.transform = 'scale(1.05)';
+                        btn.style.boxShadow = '0 4px 16px rgba(0,0,0,0.2)';
+                    } else if (state === 'pressed') {
+                        btn.style.transform = 'scale(0.95)';
+                        btn.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
+                    } else {
+                        btn.style.transform = 'scale(1)';
+                        btn.style.boxShadow = '0 2px 8px rgba(0,0,0,0.1)';
+                    }
+                }
+            } else if (type === 'secondary') {
+                if (isDisabled) {
+                    btn.style.backgroundColor = 'transparent';
+                    btn.style.borderColor = buttonConfig.disabled;
+                    btn.style.color = buttonConfig.disabled;
+                    btn.style.cursor = 'not-allowed';
+                    btn.disabled = true;
+                } else {
+                    btn.disabled = false;
+                    btn.style.cursor = 'pointer';
+                    btn.style.borderColor = buttonConfig.border;
+                    btn.style.color = buttonConfig.border;
+                    btn.style.backgroundColor = buttonConfig[state];
+                    if (state === 'hover') {
+                        btn.style.transform = 'scale(1.05)';
+                        btn.style.boxShadow = '0 4px 16px rgba(0,0,0,0.2)';
+                    } else if (state === 'pressed') {
+                        btn.style.transform = 'scale(0.95)';
+                        btn.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
+                    } else {
+                        btn.style.transform = 'scale(1)';
+                        btn.style.boxShadow = '0 2px 8px rgba(0,0,0,0.1)';
+                    }
+                }
+            } else if (type === 'tertiary') {
+                if (isDisabled) {
+                    btn.style.backgroundColor = 'transparent';
+                    btn.style.borderColor = buttonConfig.disabled;
+                    btn.style.borderWidth = '2px';
+                    btn.style.borderStyle = 'solid';
+                    btn.style.color = buttonConfig.disabled;
+                    btn.style.cursor = 'not-allowed';
+                    btn.disabled = true;
+                } else {
+                    btn.disabled = false;
+                    btn.style.cursor = 'pointer';
+                    btn.style.color = buttonConfig.text;
+                    btn.style.backgroundColor = buttonConfig[state];
+                    if (state === 'default') {
+                        btn.style.borderColor = buttonConfig.border;
+                        btn.style.borderWidth = '2px';
+                        btn.style.borderStyle = 'solid';
+                    } else {
+                        btn.style.borderWidth = '0';
+                        btn.style.borderStyle = 'none';
+                    }
+                    if (state === 'hover') {
+                        btn.style.transform = 'scale(1.05)';
+                    } else if (state === 'pressed') {
+                        btn.style.transform = 'scale(0.95)';
+                    } else {
+                        btn.style.transform = 'scale(1)';
+                    }
+                }
+            }
+        }
+
+        // Initialize hue selector
+        const hueSelector = document.getElementById('hue-selector');
+        if (hueSelector) {
+            hueSelector.addEventListener('change', function() {
+                updateButtonColors(this.value);
+            });
+            
+            // Initialize with default hue
+            updateButtonColors('tln-red');
+        }
+
+        // Radio button event listeners
+        ['primary', 'secondary', 'tertiary'].forEach(type => {
+            const radios = document.querySelectorAll(`input[name="${type}-state"]`);
+            radios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    updateButtonState(type, this.value);
+                });
+            });
+        });
+
+        // Interactive button click/hover functionality
+        ['primary', 'secondary', 'tertiary'].forEach(type => {
+            const btn = document.getElementById(type + '-btn');
+            if (!btn) return;
+
+            btn.addEventListener('mouseenter', function() {
+                if (!this.disabled) {
+                    const currentState = document.querySelector(`input[name="${type}-state"]:checked`).value;
+                    if (currentState === 'default') {
+                        const config = colorConfigs[document.getElementById('hue-selector').value];
+                        if (config) {
+                            if (type === 'primary') {
+                                this.style.backgroundColor = config.primary.hover;
+                this.style.transform = 'scale(1.05)';
+                this.style.boxShadow = '0 4px 16px rgba(0,0,0,0.2)';
+                            } else if (type === 'secondary') {
+                                this.style.backgroundColor = config.secondary.hover;
+                                this.style.transform = 'scale(1.05)';
+                                this.style.boxShadow = '0 4px 16px rgba(0,0,0,0.2)';
+                            } else if (type === 'tertiary') {
+                                this.style.backgroundColor = config.tertiary.hover;
+                                this.style.borderWidth = '0';
+                                this.style.borderStyle = 'none';
+                                this.style.transform = 'scale(1.05)';
+                            }
+                        }
+                    }
+                }
+            });
+
+            btn.addEventListener('mouseleave', function() {
+                if (!this.disabled) {
+                    const currentState = document.querySelector(`input[name="${type}-state"]:checked`).value;
+                    updateButtonState(type, currentState);
+                }
+            });
+
+            btn.addEventListener('mousedown', function() {
+                if (!this.disabled) {
+                    const config = colorConfigs[document.getElementById('hue-selector').value];
+                    if (config) {
+                        if (type === 'primary') {
+                            this.style.backgroundColor = config.primary.pressed;
+                this.style.transform = 'scale(0.95)';
+                            this.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
+                        } else if (type === 'secondary') {
+                            this.style.backgroundColor = config.secondary.pressed;
+                            this.style.transform = 'scale(0.95)';
+                            this.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
+                        } else if (type === 'tertiary') {
+                            this.style.backgroundColor = config.tertiary.pressed;
+                            this.style.borderWidth = '0';
+                            this.style.borderStyle = 'none';
+                            this.style.transform = 'scale(0.95)';
+                        }
+                    }
+                }
+            });
+
+            btn.addEventListener('mouseup', function() {
+                if (!this.disabled) {
+                    const currentState = document.querySelector(`input[name="${type}-state"]:checked`).value;
+                    updateButtonState(type, currentState);
+                }
+            });
+        });
+
+        // Interactive button functionality for button size variants
+        document.addEventListener('DOMContentLoaded', function() {
+            const interactiveButtons = document.querySelectorAll('.interactive-btn');
+            
+            interactiveButtons.forEach(button => {
+                const defaultColor = button.getAttribute('data-default');
+                const hoverColor = button.getAttribute('data-hover');
+                const pressedColor = button.getAttribute('data-pressed');
+                
+                if (defaultColor && hoverColor && pressedColor) {
+                    button.addEventListener('mouseenter', function() {
+                        this.style.backgroundColor = hoverColor;
+                        this.style.transform = 'scale(1.05)';
+                        this.style.boxShadow = '0 4px 16px rgba(0,0,0,0.2)';
+                    });
+                    
+                    button.addEventListener('mouseleave', function() {
+                        this.classList.remove('pressed');
+                        this.style.backgroundColor = defaultColor;
+                        this.style.transform = 'scale(1)';
+                        this.style.boxShadow = '0 2px 8px rgba(0,0,0,0.1)';
+                    });
+                    
+                    button.addEventListener('mousedown', function() {
+                        this.style.backgroundColor = pressedColor;
+                        this.style.transform = 'scale(0.95)';
+                        this.classList.add('pressed');
+                    });
+                    
+                    button.addEventListener('mouseup', function() {
+                        this.classList.remove('pressed');
+                        this.style.backgroundColor = hoverColor;
+                        this.style.transform = 'scale(1.05)';
+                    });
+                }
+            });
+        });
+
+        // Copy color function
+        function copyColor(hex) {
+            navigator.clipboard.writeText(hex).then(() => {
+                // Show feedback
+                const notification = document.createElement('div');
+                notification.textContent = `Copied ${hex}`;
+                notification.style.cssText = `
+                    position: fixed;
+                    bottom: 24px;
+                    right: 24px;
+                    background: #027945;
+                    color: white;
+                    padding: 12px 24px;
+                    border-radius: 6px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                    z-index: 1000;
+                    animation: slideIn 0.3s ease;
+                `;
+                document.body.appendChild(notification);
+                setTimeout(() => {
+                    notification.remove();
+                }, 2000);
+            });
+        }
+    </script>
 </body>
 </html>
